@@ -27,9 +27,9 @@ function cleanFloat(value) {
 /**
  * Normalisasi persentase ke format desimal (misal: 12 atau 0.12 -> 0.12)
  */
-function normalizeRate(rate) {
+function normalizeRate(rate, unit) {
   if (typeof rate !== 'number' || isNaN(rate)) return 0;
-  if (Math.abs(rate) > 1) {
+  if (unit === 'percent' || Math.abs(rate) > 1) {
     return rate / 100;
   }
   return rate;
@@ -48,17 +48,17 @@ export function validateSimulationInput(input = {}) {
   }
 
   const targetDana = Number(input.targetDana);
-  if (isNaN(targetDana) || targetDana <= 0) {
+  if (!Number.isFinite(targetDana) || targetDana <= 0) {
     errors.targetDana = 'Target dana harus lebih besar dari 0.';
   }
 
   const danaAwal = Number(input.danaAwal);
-  if (isNaN(danaAwal) || danaAwal < 0) {
+  if (!Number.isFinite(danaAwal) || danaAwal < 0) {
     errors.danaAwal = 'Dana awal tidak boleh negatif.';
   }
 
   const setoranBulanan = Number(input.setoranBulanan);
-  if (isNaN(setoranBulanan) || setoranBulanan < 0) {
+  if (!Number.isFinite(setoranBulanan) || setoranBulanan < 0) {
     errors.setoranBulanan = 'Setoran bulanan tidak boleh negatif.';
   }
 
@@ -67,14 +67,25 @@ export function validateSimulationInput(input = {}) {
     errors.jangkaWaktuBulan = 'Jangka waktu harus berupa bilangan bulat positif dalam bulan.';
   }
 
-  const rTahunan = normalizeRate(Number(input.pertumbuhanTahunan ?? input.r_tahunan ?? 0));
-  if (rTahunan <= -1) {
-    errors.pertumbuhanTahunan = 'Asumsi pertumbuhan tahunan harus lebih besar dari -100%.';
+  if (input.rateUnit === 'percent') {
+    for (const key of ['targetDana', 'danaAwal', 'setoranBulanan']) {
+      if (!String(input[key] ?? '').trim() || !Number.isSafeInteger(Number(input[key]))) {
+        errors[key] = 'Masukkan nominal rupiah bulat yang valid.';
+      }
+    }
   }
 
-  const iTahunan = normalizeRate(Number(input.inflasiTahunan ?? input.i_tahunan ?? 0));
-  if (iTahunan <= -1) {
-    errors.inflasiTahunan = 'Asumsi inflasi tahunan harus lebih besar dari -100%.';
+  for (const [key, alias, label] of [
+    ['pertumbuhanTahunan', 'r_tahunan', 'pertumbuhan'],
+    ['inflasiTahunan', 'i_tahunan', 'inflasi'],
+  ]) {
+    const raw = input[key] ?? input[alias] ?? 0;
+    const rate = normalizeRate(Number(raw), input.rateUnit);
+    if (!String(raw).trim() || !Number.isFinite(Number(raw)) || rate <= -1) {
+      errors[key] = 'Masukkan angka ' + label + ' tahunan di atas -100%.';
+    } else if (!Number.isFinite((1 + rate) ** (jangkaWaktuBulan / 12) * (1 + danaAwal + setoranBulanan * jangkaWaktuBulan))) {
+      errors[key] = 'Nilai terlalu besar. Kurangi persentase atau jangka waktu.';
+    }
   }
 
   return {
@@ -94,8 +105,8 @@ export function calculateSimulation(params = {}) {
   const jangkaWaktuBulan = Number(params.jangkaWaktuBulan) || 0;
   const targetDana = Number(params.targetDana) || 0;
 
-  const rTahunan = normalizeRate(Number(params.pertumbuhanTahunan ?? params.r_tahunan ?? 0));
-  const iTahunan = normalizeRate(Number(params.inflasiTahunan ?? params.i_tahunan ?? 0));
+  const rTahunan = normalizeRate(Number(params.pertumbuhanTahunan ?? params.r_tahunan ?? 0), params.rateUnit);
+  const iTahunan = normalizeRate(Number(params.inflasiTahunan ?? params.i_tahunan ?? 0), params.rateUnit);
 
   // 1. Konversi Pertumbuhan Tahunan ke Tingkat Bulanan
   // r_bulanan = Math.pow(1 + r_tahunan, 1 / 12) - 1
@@ -133,7 +144,7 @@ export function calculateSimulation(params = {}) {
     currentDayaBeli = currentSaldoNominal / faktorInflasi;
 
     // Catat pertama kali mencapai target
-    if (bulanTercapai === null && targetDana > 0 && currentSaldoNominal >= targetDana) {
+    if (bulanTercapai === null && targetDana > 0 && cleanFloat(currentSaldoNominal) >= targetDana) {
       bulanTercapai = t;
     }
 

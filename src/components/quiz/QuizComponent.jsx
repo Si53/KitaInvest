@@ -65,7 +65,7 @@ export function QuizComponent({
     <div className="quiz-card">
       <div className="quiz-header">
         <div className="quiz-header-badge">
-          <span>📝 Kuis Pemahaman Materi</span>
+          <span>Kuis Pemahaman Materi</span>
         </div>
         <h3 className="quiz-title">Uji Pemahaman: {topicTitle}</h3>
         <p className="quiz-instructions">
@@ -74,7 +74,7 @@ export function QuizComponent({
 
         {isAlreadyCompleted && (
           <div className="quiz-completed-banner">
-            ✅ <strong>Topik ini telah selesai dipelajari!</strong>
+            <strong>Topik ini telah selesai dipelajari!</strong>
             {previousScore !== null && (
               <span> Skor terakhir Anda: <strong>{previousScore}%</strong></span>
             )}
@@ -85,9 +85,7 @@ export function QuizComponent({
       <div className="quiz-questions-list">
         {questions.map((q, qIndex) => {
           const selectedOption = selectedAnswers[qIndex];
-          const hasAnswered = selectedOption !== undefined;
           const isCorrect = isSubmitted && selectedOption === q.correctIndex;
-          const isWrong = isSubmitted && selectedOption !== q.correctIndex;
 
           return (
             <div
@@ -117,6 +115,7 @@ export function QuizComponent({
                       key={optIndex}
                       type="button"
                       className={optionClass}
+                      aria-pressed={isChecked}
                       onClick={() => handleSelectOption(qIndex, optIndex)}
                       disabled={isSubmitted}
                     >
@@ -133,7 +132,7 @@ export function QuizComponent({
               {isSubmitted && (
                 <div className={`explanation-box ${isCorrect ? 'explanation-correct' : 'explanation-wrong'}`}>
                   <strong>
-                    {isCorrect ? '✨ Jawaban Anda Tepat!' : '💡 Kurang Tepat — Mari Pelajari:'}
+                    {isCorrect ? 'Jawaban Anda Tepat!' : 'Kurang Tepat — Mari Pelajari:'}
                   </strong>
                   <p>{q.explanation}</p>
                 </div>
@@ -147,7 +146,7 @@ export function QuizComponent({
       <div className="quiz-actions-footer">
         {!isSubmitted ? (
           <div className="quiz-submit-box">
-            <span className="answered-status-text">
+            <span className="answered-status-text" aria-live="polite">
               Status: {answeredCount} dari {totalQuestions} soal telah dijawab
             </span>
             <button
@@ -160,7 +159,7 @@ export function QuizComponent({
             </button>
           </div>
         ) : (
-          <div className="quiz-result-box">
+          <div className="quiz-result-box" role="status">
             <div className="score-summary">
               <span className="score-label">Hasil Kuis Anda:</span>
               <span className="score-value font-bold">{currentScore}%</span>
@@ -176,7 +175,7 @@ export function QuizComponent({
                 className="btn btn-outline"
                 onClick={handleRetry}
               >
-                🔄 Ulangi Kuis Topik Ini
+                Ulangi Kuis Topik Ini
               </button>
             </div>
           </div>

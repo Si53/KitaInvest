@@ -12,7 +12,7 @@
  * - Responsif di layar laptop dan ponsel.
  */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -44,6 +44,25 @@ export function SimulationChart({
   targetDana = 0,
   namaTujuan = 'Rencana Dana',
 }) {
+  const [compact, setCompact] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const size = window.matchMedia('(max-width: 600px)');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      setCompact(size.matches);
+      setReducedMotion(motion.matches);
+    };
+    sync();
+    size.addEventListener('change', sync);
+    motion.addEventListener('change', sync);
+    return () => {
+      size.removeEventListener('change', sync);
+      motion.removeEventListener('change', sync);
+    };
+  }, []);
+
   if (!monthlyData || monthlyData.length === 0) {
     return (
       <div className="chart-empty-state">
@@ -57,10 +76,10 @@ export function SimulationChart({
 
   const datasets = [
     {
-      label: 'Saldo Nominal (Modal + Imbal Hasil)',
+      label: 'Saldo nominal',
       data: monthlyData.map((d) => d.saldoNominal),
-      borderColor: '#65D61E', // Neon Lime KitaInvest
-      backgroundColor: 'rgba(101, 214, 30, 0.14)',
+      borderColor: '#007b2a', // --green in main.css
+      backgroundColor: 'rgba(0, 123, 42, 0.14)',
       borderWidth: 3,
       pointRadius: monthlyData.length > 36 ? 0 : 2,
       pointHoverRadius: 6,
@@ -68,7 +87,7 @@ export function SimulationChart({
       fill: true,
     },
     {
-      label: 'Akumulasi Modal (Uang Setoran Sendiri)',
+      label: 'Modal sendiri',
       data: monthlyData.map((d) => d.akumulasiModal),
       borderColor: '#3B82F6', // Vibrant Blue
       backgroundColor: 'rgba(59, 130, 246, 0.06)',
@@ -80,7 +99,7 @@ export function SimulationChart({
       fill: false,
     },
     {
-      label: 'Daya Beli Riil (Terdiskon Inflasi)',
+      label: 'Daya beli riil',
       data: monthlyData.map((d) => d.dayaBeli),
       borderColor: '#F59E0B', // Amber / Gold
       backgroundColor: 'transparent',
@@ -95,7 +114,7 @@ export function SimulationChart({
   // Garis Target Dana (Target Horizontal Guide jika target > 0)
   if (targetDana > 0) {
     datasets.push({
-      label: `Target Sasaran (${formatRupiah(targetDana)})`,
+      label: 'Target dana',
       data: monthlyData.map(() => targetDana),
       borderColor: '#ef4444', // Merah
       borderWidth: 1.5,
@@ -114,10 +133,11 @@ export function SimulationChart({
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
+    animation: reducedMotion ? false : { duration: 220 },
     layout: {
       padding: {
-        left: 12,
-        right: 8,
+        left: compact ? 0 : 12,
+        right: compact ? 2 : 8,
         top: 0,
         bottom: 0,
       },
@@ -131,16 +151,16 @@ export function SimulationChart({
         position: 'top',
         align: 'start',
         labels: {
-          boxWidth: 16,
+          boxWidth: compact ? 12 : 16,
           boxHeight: 12,
           usePointStyle: false,
           color: '#334155',
           font: {
             family: 'system-ui, sans-serif',
-            size: 12,
+            size: 13,
             weight: '600',
           },
-          padding: 16,
+          padding: compact ? 12 : 16,
         },
       },
       tooltip: {
@@ -154,24 +174,13 @@ export function SimulationChart({
           weight: '700',
         },
         bodyFont: {
-          size: 12,
+          size: 13,
         },
         callbacks: {
           label: function (context) {
             const label = context.dataset.label || '';
             const value = context.parsed.y;
             return ` ${label}: ${formatRupiah(value)}`;
-          },
-          afterBody: function (context) {
-            const index = context[0].dataIndex;
-            const item = monthlyData[index];
-            if (!item) return [];
-            const imbalHasil = Math.max(0, item.saldoNominal - item.akumulasiModal);
-            return [
-              `-------------------------`,
-              `Tambahan Keuntungan: +${formatRupiah(imbalHasil)}`,
-              `Faktor Pengurang Inflasi: ${item.faktorInflasi.toFixed(4)}x`,
-            ];
           },
         },
       },
@@ -190,14 +199,15 @@ export function SimulationChart({
           font: {
             size: 11,
           },
-          maxTicksLimit: 12,
+          maxTicksLimit: compact ? 4 : 8,
+          maxRotation: 0,
         },
         title: {
           display: true,
           text: 'Jangka Waktu (Bulan)',
           color: '#64748b',
           font: {
-            size: 12,
+            size: 13,
             weight: '600',
           },
         },
@@ -211,16 +221,19 @@ export function SimulationChart({
           font: {
             size: 11,
           },
+          maxTicksLimit: compact ? 5 : 9,
           callback: function (val) {
-            return formatRupiah(val);
+            return compact || val >= 1000000
+              ? 'Rp' + new Intl.NumberFormat('id-ID', { notation: 'compact', maximumFractionDigits: 1 }).format(val)
+              : formatRupiah(val);
           },
         },
         title: {
-          display: true,
+          display: !compact,
           text: 'Jumlah Dana (Rupiah)',
           color: '#64748b',
           font: {
-            size: 12,
+            size: 13,
             weight: '600',
           },
         },
@@ -229,8 +242,8 @@ export function SimulationChart({
   };
 
   return (
-    <div className="chart-canvas-wrapper" style={{ height: '360px', width: '100%', minWidth: 0, position: 'relative', paddingLeft: '12px', boxSizing: 'border-box' }}>
-      <Line data={chartData} options={chartOptions} />
+    <div className="chart-canvas-wrapper" >
+      <Line data={chartData} options={chartOptions} role="img" aria-label={`Grafik ${namaTujuan}: perbandingan saldo nominal, modal sendiri, daya beli riil, dan target dana dari bulan ke bulan. Rincian tersedia pada tabel hasil simulasi.`} />
     </div>
   );
 }

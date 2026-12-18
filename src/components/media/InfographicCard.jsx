@@ -1,3 +1,4 @@
+import { calculateSimulation, formatRupiah } from '../../engine/calculator.js';
 /**
  * Komponen Infografik Finansial - KitaInvest
  * Agent 4: Multimedia & Visual Asset
@@ -14,6 +15,7 @@ export function InfographicCard({
   danaAwal = 1000000,
   setoranBulanan = 200000,
   pertumbuhanTahunan = 10,
+  inflasiTahunan = 0,
 }) {
   const [selectedHorizon, setSelectedHorizon] = useState(36); // default 3 tahun (36 bulan)
 
@@ -25,36 +27,27 @@ export function InfographicCard({
     { label: '10 Tahun', months: 120 },
   ];
 
-  const rTahunan = pertumbuhanTahunan / 100;
-  const rBulanan = Math.pow(1 + rTahunan, 1 / 12) - 1;
-
-  // Hitung modal setoran sendiri vs pertumbuhan
-  const modalSetoran = danaAwal + setoranBulanan * selectedHorizon;
-
-  let saldoBerjalan = danaAwal;
-  for (let t = 1; t <= selectedHorizon; t++) {
-    saldoBerjalan = saldoBerjalan * (1 + rBulanan) + setoranBulanan;
-  }
-
-  const saldoNominal = Math.round(saldoBerjalan);
-  const tambahanPertumbuhan = Math.max(0, saldoNominal - modalSetoran);
-
-  const total = saldoNominal > 0 ? saldoNominal : 1;
-  const persenModal = Math.round((modalSetoran / total) * 100);
-  const persenPertumbuhan = Math.max(0, 100 - persenModal);
-
-  const formatRupiah = (val) =>
-    'Rp' + Number(val).toLocaleString('id-ID');
+  const { akumulasiModalAkhir, saldoNominalAkhir: saldoNominal, dayaBeliAkhir } =
+    calculateSimulation({ danaAwal, setoranBulanan, pertumbuhanTahunan, inflasiTahunan,
+      rateUnit: 'percent', jangkaWaktuBulan: selectedHorizon });
+  const inflation = inflasiTahunan > 0;
+  const base = inflation ? dayaBeliAkhir : akumulasiModalAkhir;
+  const difference = saldoNominal - base;
+  const share = saldoNominal ? Math.round(base / saldoNominal * 100) : 0;
+  const rest = saldoNominal ? 100 - share : 0;
+  const labels = inflation ? ['Daya beli dalam harga hari ini', 'Penurunan daya beli']
+    : ['Uang Setoran Sendiri (Modal Pokok)', 'Tambahan Nilai Pertumbuhan (Bunga Majemuk)'];
 
   return (
     <div className="infographic-container">
       <div className="infographic-header">
-        <span className="infographic-badge">📊 Infografik Edukasi</span>
+        <span className="infographic-badge">Infografik Edukasi</span>
         <h3 className="infographic-title">
-          Pemisahan Modal Setoran Sendiri vs Tambahan Pertumbuhan
+          {inflation ? 'Berapa nilai uangmu nanti?' : 'Pemisahan Modal Setoran Sendiri vs Tambahan Pertumbuhan'}
         </h3>
         <p className="infographic-subtitle">
-          Lihat bagaimana porsi keuntungan majemuk (*compounding*) tumbuh semakin besar melampaui modal yang Anda tabung sendiri seiring bertambahnya waktu.
+          {inflation ? `Saldo tetap ${formatRupiah(danaAwal)} tanpa bunga. Harga barang naik ${inflasiTahunan}% per tahun.`
+            : 'Ubah jangka waktu untuk melihat berapa bagian saldo yang berasal dari setoran dan bunga.'}
         </p>
       </div>
 
@@ -64,7 +57,7 @@ export function InfographicCard({
         <div className="horizon-buttons-group">
           {horizons.map((h) => (
             <button
-              key={h.months}
+              key={h.months} aria-pressed={selectedHorizon === h.months}
               type="button"
               className={`btn-horizon ${selectedHorizon === h.months ? 'active' : ''}`}
               onClick={() => setSelectedHorizon(h.months)}
@@ -76,24 +69,24 @@ export function InfographicCard({
       </div>
 
       {/* Visualisasi Bar Terpisah */}
-      <div className="infographic-visual-wrapper">
+      <div className="infographic-visual-wrapper" aria-live="polite">
         <div className="infographic-stacked-bar-container">
           <div
             className="bar-segment bar-modal"
-            style={{ width: `${persenModal}%` }}
-            title={`Modal Setoran Sendiri: ${formatRupiah(modalSetoran)} (${persenModal}%)`}
+            style={{ width: `${share}%` }}
+            title={`${labels[0]}: ${formatRupiah(base)} (${share}%)`}
           >
-            {persenModal > 15 && (
-              <span className="bar-label">{persenModal}%</span>
+            {share > 15 && (
+              <span className="bar-label">{share}%</span>
             )}
           </div>
           <div
             className="bar-segment bar-growth"
-            style={{ width: `${persenPertumbuhan}%` }}
-            title={`Tambahan Pertumbuhan: ${formatRupiah(tambahanPertumbuhan)} (${persenPertumbuhan}%)`}
+            style={{ width: `${rest}%` }}
+            title={`${labels[1]}: ${formatRupiah(difference)} (${rest}%)`}
           >
-            {persenPertumbuhan > 12 && (
-              <span className="bar-label">+{persenPertumbuhan}%</span>
+            {rest > 12 && (
+              <span className="bar-label">{rest}%</span>
             )}
           </div>
         </div>
@@ -103,10 +96,11 @@ export function InfographicCard({
           <div className="infographic-stat-card card-modal">
             <div className="stat-indicator dot-modal"></div>
             <div className="stat-content">
-              <span className="stat-label">Uang Setoran Sendiri (Modal Pokok)</span>
-              <span className="stat-value">{formatRupiah(modalSetoran)}</span>
+              <span className="stat-label">{labels[0]}</span>
+              <span className="stat-value">{formatRupiah(base)}</span>
               <span className="stat-detail">
-                Dana Awal {formatRupiah(danaAwal)} + Setoran Rutin {selectedHorizon} Bulan ({formatRupiah(setoranBulanan * selectedHorizon)})
+                {inflation ? 'Nilai setara setelah memperhitungkan inflasi' :
+                  `Dana awal ${formatRupiah(danaAwal)} dan total setoran ${formatRupiah(setoranBulanan * selectedHorizon)}`}
               </span>
             </div>
           </div>
@@ -114,10 +108,10 @@ export function InfographicCard({
           <div className="infographic-stat-card card-growth">
             <div className="stat-indicator dot-growth"></div>
             <div className="stat-content">
-              <span className="stat-label">Tambahan Nilai Pertumbuhan (Bunga Majemuk)</span>
-              <span className="stat-value">{formatRupiah(tambahanPertumbuhan)}</span>
+              <span className="stat-label">{labels[1]}</span>
+              <span className="stat-value">{formatRupiah(difference)}</span>
               <span className="stat-detail">
-                Akumulasi imbal hasil yang dihasilkan oleh modal yang terus bertumbuh ({pertumbuhanTahunan}%/thn)
+                {inflation ? 'Selisih antara saldo nominal dan daya beli' : `Asumsi pertumbuhan ${pertumbuhanTahunan}% per tahun`}
               </span>
             </div>
           </div>
@@ -126,11 +120,13 @@ export function InfographicCard({
         {/* Total Hasil Akhir */}
         <div className="infographic-summary-bar">
           <div className="summary-col">
-            <span className="summary-title">Total Saldo Terakumulasi:</span>
+            <span className="summary-title">Saldo nominal</span>
             <span className="summary-amount">{formatRupiah(saldoNominal)}</span>
           </div>
           <div className="summary-note">
-            💡 <em>Pada periode {selectedHorizon / 12} tahun, tambahan nilai pertumbuhan memberikan kontribusi sebesar {persenPertumbuhan}% dari total saldo akhir Anda.</em>
+            <em>Setelah {selectedHorizon / 12} tahun, {inflation
+              ? `daya beli turun sekitar ${rest}%.`
+              : `pertumbuhan menyumbang sekitar ${rest}% dari saldo akhir.`}</em>
           </div>
         </div>
       </div>

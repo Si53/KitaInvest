@@ -1,3 +1,4 @@
+import '../../styles/work.css';
 import React from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { formatRupiah } from '../../engine/calculator.js';
@@ -74,7 +75,7 @@ export function SummaryPage() {
             Ringkasan Data <span className="text-lime-highlight">Keuangan Awal</span>
           </h1>
           <p className="fintech-page-subtitle">
-            Silakan periksa kembali angka data profil Anda sebelum melangkah menuju Dasbor Pembelajaran KitaInvest.
+            Periksa kembali angkanya sebelum masuk ke dasbor.
           </p>
         </div>
       </section>
@@ -182,7 +183,6 @@ export function SummaryPage() {
             </div>
 
             <div className="selisih-info-box">
-              <div className="info-box-icon" aria-hidden="true">💡</div>
               <div className="info-box-content">
                 <strong>Catatan Edukasi Literasi Finansial:</strong>
                 <p>
@@ -203,14 +203,14 @@ export function SummaryPage() {
             className="btn-secondary-light"
             onClick={() => navigateTo('form')}
           >
-            ← Ubah Data Formulir
+            Ubah Data Formulir
           </button>
           <button
             type="button"
             className="btn-primary-lime"
             onClick={() => navigateTo('dashboard')}
           >
-            Lanjut ke Dasbor KitaInvest →
+            Lanjut ke Dasbor KitaInvest
           </button>
         </div>
       </div>

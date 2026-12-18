@@ -19,6 +19,8 @@ import {
   computeGamification,
 } from '../utils/storage.js';
 
+import { pageHref, readRoute } from '../utils/routes.js';
+
 const AppContext = createContext(null);
 
 const INITIAL_FINANCIAL_DATA = {
@@ -43,7 +45,7 @@ const INITIAL_SIMULATION_DATA = {
 
 export function AppProvider({ children }) {
   // Navigation State
-  const [currentPage, setCurrentPage] = useState('home');
+  const [{page, topicId}, setRoute] = useState(() => readRoute(globalThis.window?.location?.hash));
 
   // Storage availability warning
   const [isStorageWarningVisible, setIsStorageWarningVisible] = useState(false);
@@ -63,12 +65,27 @@ export function AppProvider({ children }) {
     }
   }, []);
 
-  const navigateTo = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Never put financial values in a URL or browser history.
+  const currentPage = !category && ['form', 'summary'].includes(page) ? 'category'
+    : page === 'summary' && !financialData.usia ? 'form' : page;
+
+  useEffect(() => {
+    const restore = () => setRoute(readRoute(window.location.hash));
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+
+  const navigateTo = (destination, topic = null) => {
+    const hash = pageHref(destination, topic);
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+    setRoute(readRoute(hash));
   };
 
   const selectCategory = (newCategory) => {
+    if (category !== newCategory) {
+      setFinancialData(INITIAL_FINANCIAL_DATA);
+      setSimulationData(INITIAL_SIMULATION_DATA);
+    }
     setCategoryState(newCategory);
     setStoredCategory(newCategory);
   };
@@ -108,7 +125,7 @@ export function AppProvider({ children }) {
 
   const resetLearningData = () => {
     clearStoredLearningData();
-    setCategoryState(null);
+    if (category) setStoredCategory(category);
     const emptyProgress = computeGamification([], {});
     setLearningProgressState(emptyProgress);
   };
@@ -117,6 +134,7 @@ export function AppProvider({ children }) {
     <AppContext.Provider
       value={{
         currentPage,
+        topicId,
         navigateTo,
         category,
         selectCategory,

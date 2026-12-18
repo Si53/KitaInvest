@@ -1,3 +1,4 @@
+import { lessons } from '../data/topics/catalog.js';
 /**
  * Storage Utility - KitaInvest
  * Agent 2: Core App, Flow & Storage
@@ -44,7 +45,8 @@ export function isLocalStorageAvailable() {
 export function getStoredCategory() {
   if (isLocalStorageAvailable()) {
     try {
-      return window.localStorage.getItem(STORAGE_KEYS.CATEGORY) || null;
+      const category = window.localStorage.getItem(STORAGE_KEYS.CATEGORY);
+      return ['Pelajar','Pekerja','Pensiunan'].includes(category) ? category : null;
     } catch {
       return memoryFallback[STORAGE_KEYS.CATEGORY];
     }
@@ -67,12 +69,18 @@ export function setStoredCategory(category) {
 }
 
 export function computeGamification(completedTopics = [], quizScores = {}) {
-  const totalTopics = 5;
+  const totalTopics = lessons.length;
+  const ids = new Set(lessons.map(lesson => lesson.id));
+  completedTopics = Array.isArray(completedTopics)
+    ? [...new Set(completedTopics.filter(id => ids.has(id)))] : [];
+  quizScores = Object.fromEntries(completedTopics
+    .map(id => [id, quizScores?.[id]])
+    .filter(([, score]) => Number.isFinite(score) && score >= 0 && score <= 100));
   const count = completedTopics.length;
   const progressPercent = Math.min(100, Math.round((count / totalTopics) * 100));
 
   let level = 'Awal';
-  if (count === 5) {
+  if (count === totalTopics) {
     level = 'Seluruh Topik Selesai';
   } else if (count > 0) {
     level = 'Sebagian Selesai';
@@ -82,7 +90,7 @@ export function computeGamification(completedTopics = [], quizScores = {}) {
   if (count >= 1) {
     badges.push('Topik Pertama Selesai');
   }
-  if (count >= 5) {
+  if (count >= totalTopics) {
     badges.push('Semua Topik Selesai');
   }
 

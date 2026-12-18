@@ -1,3 +1,5 @@
+import { Icon } from '../../components/common/Icon.jsx';
+import '../../styles/work.css';
 import React from 'react';
 import { useApp } from '../../context/AppContext.jsx';
 import { formatRupiah } from '../../engine/calculator.js';
@@ -14,7 +16,7 @@ export function DashboardPage() {
   const handleReset = () => {
     if (
       window.confirm(
-        'Apakah Anda yakin ingin menghapus seluruh catatan kemajuan belajar dan kategori Anda? Tindakan ini tidak dapat dibatalkan.'
+        'Apakah Anda yakin ingin menghapus progres belajar, skor kuis, dan lencana? Profil Anda akan tetap tersimpan. Tindakan ini tidak dapat dibatalkan.'
       )
     ) {
       resetLearningData();
@@ -36,24 +38,23 @@ export function DashboardPage() {
                 className="btn-banner-action"
                 onClick={() => navigateTo('category')}
               >
-                Ganti Kategori Peran
+                {category ? 'Ganti profil' : 'Pilih profil'}
               </button>
               <button
                 type="button"
                 className="btn-banner-danger"
                 onClick={handleReset}
               >
-                Reset Data Belajar
+                Hapus progres
               </button>
             </div>
           </div>
 
           <h1 className="fintech-page-title">
-            Selamat Datang di <span className="text-lime-highlight">Dasbor KitaInvest</span>
+            Dasbor belajar
           </h1>
           <p className="fintech-page-subtitle">
-            Pusat kendali pembelajaran finansial, simulasi rencana pertumbuhan modal, dan pemantauan
-            kemajuan literasi keuangan mandiri Anda.
+            {category ? 'Profil ' + category : 'Tanpa profil'} · {learningProgress.learningLevel}
           </p>
         </div>
       </section>
@@ -64,8 +65,8 @@ export function DashboardPage() {
         <div className="dashboard-progress-banner">
           <div className="progress-banner-header">
             <div className="progress-banner-title-group">
-              <span className="progress-banner-tag">Status Kurikulum</span>
-              <h3 className="progress-banner-title">Kemajuan Literasi Finansial</h3>
+
+              <h3 className="progress-banner-title">Progres materi</h3>
             </div>
             <div className="progress-banner-percent-display">
               <span className="progress-percent-num">{learningProgress.progressPercent}%</span>
@@ -84,56 +85,17 @@ export function DashboardPage() {
 
         {/* 3 Kartu Navigasi Utama (Ukuran Besar & Modern) */}
         <div className="dashboard-main-nav-grid">
-          {/* Menu 1: Belajar */}
-          <div className="dashboard-nav-card" onClick={() => navigateTo('learning')}>
-            <div className="nav-card-icon-box">📚</div>
-            <div className="nav-card-content">
-              <div className="nav-card-badge">Pilar 1</div>
-              <h3 className="nav-card-title">1. Belajar Finansial</h3>
-              <p className="nav-card-desc">
-                Pelajari 5 topik esensial: Pengelolaan Uang, Target Dana, Risiko, Pertumbuhan Majemuk,
-                dan Inflasi dilengkapi video animasi interaktif.
-              </p>
-              <div className="nav-card-status">
-                <span>{learningProgress.completedTopics.length} / 5 Topik Selesai</span>
-                <span className="nav-card-arrow">Buka Modul →</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Menu 2: Rencana & Simulasi */}
-          <div className="dashboard-nav-card" onClick={() => navigateTo('simulation')}>
-            <div className="nav-card-icon-box">📊</div>
-            <div className="nav-card-content">
-              <div className="nav-card-badge">Pilar 2</div>
-              <h3 className="nav-card-title">2. Rencana & Simulasi</h3>
-              <p className="nav-card-desc">
-                Simulasikan akumulasi modal, pertumbuhan majemuk bulanan, dan evaluasi daya beli
-                terhadap inflasi menggunakan visualisasi grafik Chart.js interaktif.
-              </p>
-              <div className="nav-card-status">
-                <span>Financial Engine & Chart.js</span>
-                <span className="nav-card-arrow">Mulai Simulasi →</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Menu 3: Perjalanan Belajar */}
-          <div className="dashboard-nav-card" onClick={() => navigateTo('journey')}>
-            <div className="nav-card-icon-box">🏆</div>
-            <div className="nav-card-content">
-              <div className="nav-card-badge">Pilar 3</div>
-              <h3 className="nav-card-title">3. Perjalanan Belajar</h3>
-              <p className="nav-card-desc">
-                Pantau grafik kemajuan belajar mandiri, tingkatan level pemahaman, dan lencana
-                pencapaian Anda secara objektif tanpa tekanan sosial.
-              </p>
-              <div className="nav-card-status">
-                <span>Level: {learningProgress.learningLevel}</span>
-                <span className="nav-card-arrow">Lihat Riwayat →</span>
-              </div>
-            </div>
-          </div>
+          {[
+            ['learning', 'book', 'Belajar', 'Baca materi dan kerjakan kuis sesuai profilmu.'],
+            ['simulation', 'calculator', 'Simulasi', 'Uji rencana tabungan dengan setoran dan jangka waktu yang berbeda.'],
+            ['journey', 'award', 'Perjalanan belajar', 'Lihat skor kuis dan lencana yang sudah kamu raih.'],
+          ].map(([page, icon, title, desc]) => (
+            <button className="dashboard-nav-card" key={page} onClick={() => navigateTo(page)}>
+              <span className="dashboard-icon"><Icon name={icon} size={38} /></span>
+              <strong>{title}</strong>
+              <span>{desc}</span>
+            </button>
+          ))}
         </div>
 
         {/* Ringkasan Data Sesi Aktif */}
@@ -142,7 +104,7 @@ export function DashboardPage() {
           <div className="fintech-card dashboard-panel">
             <div className="panel-header-modern">
               <h4 className="panel-title-text">Data Keuangan Sesi Ini</h4>
-              <span className="badge-volatile-tag">In-Memory (Sementara)</span>
+              <span className="badge-volatile-tag">Sesi ini</span>
             </div>
 
             {hasFinancialData ? (
@@ -212,7 +174,7 @@ export function DashboardPage() {
                   <button
                     type="button"
                     className="btn-secondary-light btn-sm"
-                    onClick={() => navigateTo('form')}
+                    onClick={() => navigateTo(category ? 'form' : 'category')}
                   >
                     Ubah Data Profil
                   </button>
@@ -224,22 +186,22 @@ export function DashboardPage() {
                 <button
                   type="button"
                   className="btn-primary-lime btn-sm"
-                  onClick={() => navigateTo('form')}
+                  onClick={() => navigateTo(category ? 'form' : 'category')}
                 >
-                  Isi Data Profil Sekarang →
+                  Isi Data Profil Sekarang
                 </button>
               </div>
             )}
             <small className="panel-disclaimer-note">
-              * Angka keuangan tersimpan murni di memori React dan terhapus otomatis saat tab ditutup/reload.
+              Data keuangan terhapus saat halaman dimuat ulang.
             </small>
           </div>
 
-          {/* Panel 2: Pencapaian Gamifikasi (localStorage) */}
+          {/* Panel 2: Pencapaian belajar (localStorage) */}
           <div className="fintech-card dashboard-panel">
             <div className="panel-header-modern">
-              <h4 className="panel-title-text">Pencapaian Gamifikasi</h4>
-              <span className="badge-persistent-tag">Tersimpan Permanen</span>
+              <h4 className="panel-title-text">Pencapaian belajar</h4>
+              <span className="badge-persistent-tag">Di perangkat ini</span>
             </div>
 
             <div className="panel-content-modern">
@@ -258,7 +220,7 @@ export function DashboardPage() {
                   <div className="panel-badges-chips">
                     {learningProgress.badges.map((b) => (
                       <span key={b} className="badge-chip-lime">
-                        🎖️ {b}
+                        {b}
                       </span>
                     ))}
                   </div>
@@ -275,12 +237,12 @@ export function DashboardPage() {
                   className="btn-secondary-light btn-sm"
                   onClick={() => navigateTo('journey')}
                 >
-                  Buka Detail Perjalanan →
+                  Buka Detail Perjalanan
                 </button>
               </div>
             </div>
             <small className="panel-disclaimer-note">
-              * Progres topik dan lencana tersimpan aman di peramban lokal (localStorage).
+              Progres dan lencana disimpan di peramban ini.
             </small>
           </div>
         </div>

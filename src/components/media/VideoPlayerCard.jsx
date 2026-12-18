@@ -15,7 +15,7 @@ import React, { useState } from 'react';
 export function VideoPlayerCard({
   videoId,
   videoTitle,
-  duration,
+  channel,
   summary,
   transcriptPoints = [],
 }) {
@@ -26,12 +26,12 @@ export function VideoPlayerCard({
       {/* Header Video */}
       <div className="video-card-header">
         <div className="video-badge-group">
-          <span className="video-status-badge">🎬 Video Pembelajaran Pendukung</span>
-          {duration && <span className="video-duration-pill">⏱️ {duration}</span>}
+          <span className="video-status-badge">Video pendamping</span>
+          {channel && <span className="video-channel">{channel}</span>}
         </div>
-        <h4 className="video-card-title">{videoTitle}</h4>
+        <h3 id="section-video" className="video-card-title">{videoTitle}</h3>
         <p className="video-card-subtitle">
-          Tonton video penjelasan berbahasa Indonesia di bawah ini untuk memperdalam pemahaman konsep finansial Anda secara visual.
+          Jika video tidak muncul, <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer" style={{color:'inherit'}}>buka di YouTube</a> atau baca ringkasan di bawah.
         </p>
       </div>
 
@@ -56,12 +56,11 @@ export function VideoPlayerCard({
           aria-expanded={isTranscriptOpen}
         >
           <span className="toggle-left-content">
-            <span className="transcript-icon" aria-hidden="true">📄</span>
-            <strong>Ringkasan &amp; Transkrip Inti Video</strong>
+            <strong>Ringkasan materi</strong>
             <span className="transcript-hint-badge">(Mode Hemat Kuota / Tanpa Suara)</span>
           </span>
           <span className="toggle-arrow-icon" aria-hidden="true">
-            {isTranscriptOpen ? '▲ Sembunyikan' : '▼ Buka Transkrip'}
+            {isTranscriptOpen ? 'Sembunyikan' : 'Buka'}
           </span>
         </button>
 
@@ -69,14 +68,14 @@ export function VideoPlayerCard({
           <div className="transcript-content-panel">
             {summary && (
               <div className="transcript-summary-box">
-                <strong className="summary-heading">📌 Inti Pembahasan Video:</strong>
+                <strong className="summary-heading">Pokok materi</strong>
                 <p className="summary-text">{summary}</p>
               </div>
             )}
 
             {transcriptPoints && transcriptPoints.length > 0 && (
               <div className="transcript-points-box">
-                <strong className="points-heading">📝 Poin-Poin Transkrip Utama:</strong>
+                <strong className="points-heading">Poin penting</strong>
                 <ul className="transcript-bullets-list">
                   {transcriptPoints.map((point, idx) => (
                     <li key={idx} className="transcript-bullet-item">
@@ -88,7 +87,7 @@ export function VideoPlayerCard({
             )}
 
             <div className="transcript-footer-note">
-              💡 <em>Catatan: Transkrip ini dirancang khusus agar Anda tetap dapat menyerap 100% inti materi edukasi sekalipun video dimatikan suaranya atau tidak dapat memutar video streaming.</em>
+              <em>Ringkasan ini merangkum konsep utama dengan bahasa sendiri.</em>
             </div>
           </div>
         )}

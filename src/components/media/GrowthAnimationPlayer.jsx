@@ -1,3 +1,4 @@
+import { Icon } from '../common/Icon.jsx';
 /**
  * Komponen Animasi Pertumbuhan Saldo Bulanan - KitaInvest
  * Agent 4: Multimedia & Visual Asset
@@ -10,8 +11,8 @@
  * - Wajib menyertakan teks pendamping / transkrip agar materi tetap dapat dipelajari saat suara dimatikan (muted).
  */
 
-import React, { useState, useEffect, useRef } from 'react';
-import { calculateSimulation } from '../../engine/calculator.js';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { calculateSimulation, formatRupiah } from '../../engine/calculator.js';
 
 export function GrowthAnimationPlayer({
   danaAwal = 1000000,
@@ -28,7 +29,8 @@ export function GrowthAnimationPlayer({
   const timerRef = useRef(null);
 
   // Jalankan perhitungan eksak menggunakan engine simulasi
-  const simulation = calculateSimulation({
+  const simulation = useMemo(() => calculateSimulation({
+    rateUnit: 'percent',
     danaAwal,
     setoranBulanan,
     jangkaWaktuBulan,
@@ -36,7 +38,7 @@ export function GrowthAnimationPlayer({
     inflasiTahunan,
     targetDana,
     namaTujuan,
-  });
+  }), [danaAwal, setoranBulanan, jangkaWaktuBulan, pertumbuhanTahunan, inflasiTahunan, targetDana, namaTujuan]);
 
   const { monthlyData } = simulation;
   const totalMonths = monthlyData.length - 1;
@@ -87,16 +89,12 @@ export function GrowthAnimationPlayer({
   const widthModal = Math.min(100, Math.max(5, Math.round((currentData.akumulasiModal / maxSaldo) * 100)));
   const widthDayaBeli = Math.min(100, Math.max(5, Math.round((currentData.dayaBeli / maxSaldo) * 100)));
 
-  const formatRupiah = (num) =>
-    'Rp' + Math.round(num).toLocaleString('id-ID');
-
-  const imbalHasilBulanIni = Math.max(0, currentData.saldoNominal - currentData.akumulasiModal);
+  const totalPertumbuhan = Math.max(0, currentData.saldoNominal - currentData.akumulasiModal);
 
   return (
     <div className="animation-player-card">
       <div className="player-header">
         <div className="player-tag">
-          <span className="player-icon">🎬</span>
           <span>Animasi Interaktif Pertumbuhan Saldo Bulan ke Bulan</span>
         </div>
         <div className="player-title-row">
@@ -116,11 +114,11 @@ export function GrowthAnimationPlayer({
           {/* Header Status Bulan */}
           <div className="stage-topbar">
             <span className="month-counter">
-              🗓️ <strong>Bulan ke-{currentStep}</strong> ({currentStep === 0 ? 'Mulai / Modal Awal' : `Tahun ${Math.floor(currentStep / 12)} Bln ${currentStep % 12}`})
+              <strong>Bulan ke-{currentStep}</strong> ({currentStep === 0 ? 'Mulai / Modal Awal' : `Tahun ${Math.floor(currentStep / 12)} Bln ${currentStep % 12}`})
             </span>
             {targetDana > 0 && currentData.saldoNominal >= targetDana && (
               <span className="target-reached-pill">
-                🎉 Target {formatRupiah(targetDana)} Tercapai!
+                Target {formatRupiah(targetDana)} Tercapai!
               </span>
             )}
           </div>
@@ -187,7 +185,7 @@ export function GrowthAnimationPlayer({
             <div className="insight-item">
               <span className="insight-label">Dana Tambahan Majemuk:</span>
               <span className="insight-val text-success">
-                +{formatRupiah(imbalHasilBulanIni)}
+                +{formatRupiah(totalPertumbuhan)}
               </span>
             </div>
             <div className="insight-item">
@@ -215,7 +213,7 @@ export function GrowthAnimationPlayer({
                 onClick={handlePlay}
                 aria-label="Putar Animasi"
               >
-                ▶ {currentStep === 0 ? 'Putar Animasi' : currentStep >= totalMonths ? 'Putar Ulang' : 'Lanjutkan'}
+                <Icon name="play" size={18} /> {currentStep === 0 ? 'Putar Animasi' : currentStep >= totalMonths ? 'Putar Ulang' : 'Lanjutkan'}
               </button>
             ) : (
               <button
@@ -224,7 +222,7 @@ export function GrowthAnimationPlayer({
                 onClick={handlePause}
                 aria-label="Jeda Animasi"
               >
-                ⏸ Jeda (Pause)
+                <Icon name="pause" size={18} /> Jeda
               </button>
             )}
 
@@ -234,7 +232,7 @@ export function GrowthAnimationPlayer({
               onClick={handleReplay}
               aria-label="Ulang Dari Awal"
             >
-              🔄 Ulang Dari Awal
+              <Icon name="replay" size={18} /> Ulang Dari Awal
             </button>
           </div>
 
@@ -257,6 +255,7 @@ export function GrowthAnimationPlayer({
               <button
                 type="button"
                 className={`btn-speed ${speed === 1 ? 'active' : ''}`}
+                aria-pressed={speed === 1}
                 onClick={() => setSpeed(1)}
               >
                 1x
@@ -264,6 +263,7 @@ export function GrowthAnimationPlayer({
               <button
                 type="button"
                 className={`btn-speed ${speed === 2 ? 'active' : ''}`}
+                aria-pressed={speed === 2}
                 onClick={() => setSpeed(2)}
               >
                 2x
@@ -276,7 +276,7 @@ export function GrowthAnimationPlayer({
       {/* Teks Pendamping / Transkrip Wajib (RULES.md) */}
       <div className="player-transcript">
         <h4 className="transcript-title">
-          📝 Teks Pendamping & Transkrip Pembelajaran (Dapat Dipelajari Tanpa Audio)
+          Teks Pendamping & Transkrip Pembelajaran (Dapat Dipelajari Tanpa Audio)
         </h4>
         <div className="transcript-content">
           <p>
@@ -292,10 +292,10 @@ export function GrowthAnimationPlayer({
               {formatRupiah(setoranBulanan)} ditambahkan ke rekening. Saldo dari bulan sebelumnya mengalami pertumbuhan berdasarkan tingkat suku bunga majemuk bulanan ({pertumbuhanTahunan}%/tahun).
             </li>
             <li>
-              <strong>Efek Compounding (Pelebaran Garis Hijau vs Biru):</strong> Semakin lama waktu berlalu, perhatikan bagaimana jarak antara Saldo Nominal (garis hijau) dan Modal Setoran Sendiri (garis biru) semakin melebar. Uang yang dihasilkan bukan hanya berasal dari kantong Anda sendiri, melainkan hasil bunga yang berbunga kembali.
+              <strong>Efek Compounding (Batang hijau dan biru):</strong> Semakin lama waktu berlalu, perhatikan bagaimana jarak antara Saldo Nominal (batang hijau) dan Modal Setoran Sendiri (batang biru) semakin melebar. Uang yang dihasilkan bukan hanya berasal dari kantong Anda sendiri, melainkan hasil bunga yang berbunga kembali.
             </li>
             <li>
-              <strong>Ancaman Inflasi (Garis Oranye):</strong> Garis Daya Beli Riil menunjukkan berapa nilai kemampuan beli uang Anda sebenarnya setelah dikurangi inflasi {inflasiTahunan}%/tahun. Karena imbal hasil ({pertumbuhanTahunan}%) lebih tinggi dari inflasi ({inflasiTahunan}%), daya beli Anda tetap tumbuh secara positif!
+              <strong>Ancaman Inflasi (Batang oranye):</strong> Batang daya beli riil menunjukkan berapa nilai kemampuan beli uang Anda sebenarnya setelah dikurangi inflasi {inflasiTahunan}%/tahun. Karena imbal hasil ({pertumbuhanTahunan}%) lebih tinggi dari inflasi ({inflasiTahunan}%), daya beli Anda tetap tumbuh secara positif!
             </li>
           </ul>
         </div>

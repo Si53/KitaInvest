@@ -1,0 +1,280 @@
+@media (max-width: 1024px) {
+  .learning-layout-split,
+  .simulation-two-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .learning-sidebar,
+  .simulation-form-card {
+    position: static;
+    max-width: 100%;
+  }
+  .dashboard-main-nav-grid,
+  .journey-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .simulation-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .fintech-header-banner {
+    padding: 2.25rem 1.25rem;
+  }
+  .fintech-page-title {
+    font-size: 1.85rem;
+  }
+  .fintech-body-container {
+    padding: 1.75rem 1.25rem 3rem 1.25rem;
+  }
+  .fintech-form-card,
+  .learning-content-card,
+  .fintech-card {
+    padding: 1.5rem;
+  }
+  .dashboard-banner-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .dashboard-panels-grid {
+    grid-template-columns: 1fr;
+  }
+  .simulation-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-actions-modern {
+    flex-direction: column-reverse;
+  }
+  .form-actions-modern button {
+    width: 100%;
+  }
+}
+
+button, [role="button"], a, select {
+  touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.learning-content-card,
+.learning-layout-split > *,
+.fintech-body-container,
+.fintech-header-container {
+  min-width: 0;
+}
+
+.simulation-table-wrapper,
+.table-responsive-modern {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+
+.chart-canvas-wrapper canvas {
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  html { scroll-padding-top: 78px; }
+  
+  #root { min-height: 100dvh; }
+  .learning-layout-split, .simulation-two-columns {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+  .learning-sidebar { padding: 16px; position: static; }
+  .learning-sidebar .sidebar-header-box,
+  .learning-sidebar .learning-topics-menu { display: none; }
+  .learning-mobile-picker {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+  }
+  .learning-mobile-picker label { font-size: 0.875rem; font-weight: 700; color: #354b44; }
+  .learning-mobile-picker select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    font: 600 1rem var(--font-family);
+    background: var(--paper);
+    border: 1px solid #94A3B8;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .fintech-header-banner { padding: 28px 16px; }
+  .fintech-page-title { font-size: clamp(1.65rem, 6vw, 2rem); text-wrap: balance; line-height: 1.22; }
+  .fintech-page-subtitle { font-size: 1rem; line-height: 1.65; color: #dee9e3; }
+  .fintech-body-container, .simulation-main-container { padding: 20px 16px 36px; }
+  .dashboard-main-nav-grid, .dashboard-panels-grid, .journey-cards-grid, .summary-metrics-grid, .glossary-cards-grid, .cashflow-cards-grid, .infographic-cards-grid, .step-insights-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+  .fintech-card, .dashboard-nav-card, .fintech-form-card, .simulation-form-card, .summary-metric-card {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 14px;
+  }
+  .journey-level-desc, .journey-card-subtext, .status-card-desc, .glossary-item-def, .section-subtitle-modern, .reset-desc-modern, .cashflow-note-text { font-size: 1rem; line-height: 1.65; }
+  .journey-level-desc, .journey-card-subtext, .section-subtitle-modern, .cashflow-note-text { color: var(--muted); }
+  .btn-primary-lime, .btn-secondary-light, .btn, .btn-banner-action, .btn-banner-danger, .btn-danger-outline, .btn-danger-solid, .btn-preset-chip, .btn-horizon, .btn-speed, .transcript-toggle-button {
+    min-height: 48px;
+    font-size: 1rem;
+    white-space: normal;
+    max-width: 100%;
+  }
+  .dashboard-quick-actions, .summary-actions-modern, .article-nav-footer-modern, .form-actions-modern, .quiz-actions-footer, .result-buttons, .confirm-actions-row {
+    gap: 12px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .dashboard-quick-actions button, .summary-actions-modern button, .article-nav-footer-modern button, .form-actions-modern button, .quiz-actions-footer button, .reset-content-flex > button, .section-header-row-modern > button { width: 100%; justify-content: center; }
+  .dashboard-progress-banner { padding: 20px; }
+  .progress-banner-header, .panel-stat-row, .selisih-header-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .panel-stat-val, .summary-metric-value, .sim-stat-number { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .input-modern, .form-row-compact .input-modern, select, textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .form-group-modern { margin-bottom: 16px; }
+  .form-label-modern { font-size: 1rem; }
+  .field-helper-modern, .input-helper-modern, .panel-subtitle-text, .sim-stat-sub {
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .form-row-compact { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .presets-chips-group { display: grid; grid-template-columns: minmax(0,1fr); width: 100%; gap: 8px; }
+  .btn-preset-chip { text-align: left; border-radius: 10px; padding: 12px 14px; }
+  .status-card-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .target-status-card { padding: 16px; gap: 12px; }
+  .sim-stat-box { padding: 16px; }
+  .sim-stat-number { font-size: 1.45rem; }
+  .chart-card-container { padding: 14px; }
+  .chart-canvas-wrapper { padding-left: 0; height: 290px; }
+  .chart-header-row { margin-bottom: 12px; }
+  .chart-legend-box { margin-top: 16px; padding-top: 12px; line-height: 1.55; }
+  .legend-row-item { align-items: flex-start; overflow-wrap: anywhere; }
+  .simulation-display-column { overflow: visible; }
+  .simulation-stats-grid { grid-template-columns: minmax(0,1fr); }
+  .table-detail-card { min-width: 0; }
+  .simulation-table-wrapper, .table-responsive-modern { border-radius: 8px; }
+  .fintech-edu-table td, .fintech-edu-table th, .journey-topics-table th, .journey-topics-table td { padding: 12px; }
+  .journey-topics-table { min-width: 650px; }
+  .learning-content-card { padding: 16px; border-radius: 14px; }
+  .article-main-title { font-size: clamp(1.45rem,5vw,1.8rem); line-height: 1.3; overflow-wrap: anywhere; }
+  .article-top-meta, .article-meta-left { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topic-duration-badge { margin-left: 0; }
+  .article-summary-lead, .section-paragraph-modern, .context-body-text, .simulation-case-sub, .keypoints-list, .video-card-subtitle, .player-description, .infographic-subtitle, .quiz-instructions, .question-text, .option-label, .summary-text, .transcript-bullet-item {
+    font-size: 1rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+  .category-context-box-dark, .content-subsection-item, .glossary-card-item, .cashflow-card-item, .simulation-takeaway-banner, .video-player-card-dark, .animation-player-card, .quiz-card {
+    padding: 14px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .module-section-heading, .subsection-title-modern { overflow-wrap: anywhere; }
+  .learning-module-section { min-width: 0; }
+  .video-responsive-frame { max-width: 100%; }
+  .video-card-header, .video-badge-group, .toggle-left-content { flex-wrap: wrap; }
+  .transcript-toggle-button { flex-wrap: wrap; padding: 12px; gap: 8px; }
+  .transcript-content-panel { padding: 14px; }
+  .video-card-title, .player-title, .infographic-title, .quiz-title { font-size: 1.2rem; overflow-wrap: anywhere; }
+  .player-screen { padding: 12px; }
+  .bar-meta { flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+  .step-insights-grid { padding: 12px; gap: 8px; }
+  .controls-buttons, .controls-scrubber, .speed-buttons, .horizon-buttons-group { gap: 8px; flex-wrap: wrap; }
+  .controls-buttons button { flex: 1 1 120px; }
+  .timeline-range { min-width: 0; width: 100%; flex-basis: 100%; height: 44px; }
+  .btn-speed, .btn-horizon { min-width: 48px; }
+  .bar-segment { overflow: hidden; }
+  .infographic-stat-card, .question-item-card { padding: 12px; }
+  .option-choice { min-height: 48px; font-size: 1rem; }
+  .option-label { overflow-wrap: anywhere; min-width: 0; }
+  .quiz-submit-box, .quiz-result-box { width: 100%; gap: 12px; flex-wrap: wrap; }
+}
+
+@media (max-width: 390px) {
+  .fintech-body-container, .simulation-main-container { padding-inline: 12px; }
+  .learning-content-card { padding: 12px; }
+  .fintech-card, .dashboard-nav-card, .fintech-form-card, .simulation-form-card { padding: 16px; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dashboard-nav-card:hover, .glossary-card-item:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-reached-pill, .bar-segment, .bar-fill, .progress-fill-lime, .transcript-content-panel, .dashboard-nav-card, .glossary-card-item {
+    animation: none;
+    transition: none;
+  }
+}
+
+.skip-link:focus { top: 8px; }
+
+.mobile-table-hint { display: none; }
+
+.chart-legend-box .dot-nominal { background: var(--green); }
+
+.chart-legend-box .dot-modal { background: #3B82F6; }
+
+.chart-legend-box .dot-dayabeli { background: #F59E0B; }
+
+.player-screen .btn-outline { color: #dee9e3; border-color: #94A3B8; }
+
+.player-screen .btn-outline:hover { background: #354b44; color: #FFFFFF; }
+
+.player-screen .btn-play { background: var(--neon-lime); color: var(--ink); }
+
+.player-screen .btn-speed { color: #CBD5E1; }
+
+.player-screen .btn-speed.active { background: var(--neon-lime); color: var(--ink); border-color: var(--neon-lime); }
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .journey-cards-grid, .dashboard-main-nav-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .journey-cards-grid > :last-child,
+  .dashboard-main-nav-grid > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .dashboard-banner-top-row { order: 1; width: 100%; margin: 16px 0 0; }
+  .dashboard-quick-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-quick-actions button { font-size: .875rem; padding: 10px; }
+  .media-wrapper-dark { padding: 12px; margin: 24px 0; }
+  .media-section-header { margin-bottom: 16px; }
+  .media-section-sub { font-size: 1rem; line-height: 1.65; color: #CBD5E1; }
+  .infographic-container { padding: 14px; min-width: 0; max-width: 100%; }
+  .infographic-horizon-selector { padding: 10px; }
+  .stat-content, .player-title-row, .player-tag, .horizon-buttons-group { min-width: 0; overflow-wrap: anywhere; }
+  .player-transcript, .key-takeaways-highlight-card { padding: 14px; }
+  .mobile-table-hint { display: block; font-size: .875rem; color: var(--muted); margin-bottom: 8px; }
+  .summary-metric-sub, .summary-metric-label, .chart-subtitle-modern, .td-summary-text { color: var(--muted); }
+  .selisih-highlight-card { padding: 16px; }
+  .chart-title-modern { overflow-wrap: anywhere; }
+}
+@media(max-width: 1024px) {
+  .learning-sidebar { max-height: none; }
+  .learning-mobile-picker select { appearance: none; padding-right: 2rem; background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M4 7L10 13L16 7' fill='none' stroke='%23102f27' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center; }
+}
+@media(max-width: 768px) {
+  .fintech-body-container, .simulation-main-container, .fintech-header-banner { padding-inline: 0; }
+  .fintech-page-subtitle { color: white; }
+  .dashboard-main-nav-grid { grid-template-columns: minmax(0,1fr); }
+  .dashboard-nav-card { gap: .8rem; }
+  .article-main-title { font-size: 1.65rem; }
+  .form-actions-modern button { white-space: normal; }
+}

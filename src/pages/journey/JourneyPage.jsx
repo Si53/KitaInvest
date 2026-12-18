@@ -1,9 +1,12 @@
+import { Icon } from '../../components/common/Icon.jsx';
+import { LessonArt } from '../../components/common/LessonArt.jsx';
+import '../../styles/work.css';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext.jsx';
-import { TOPICS } from '../../data/topics/topicsData.js';
+import { getSortedTopicsForCategory } from '../../data/topics/topicsData.js';
 
 export function JourneyPage() {
-  const { learningProgress, resetLearningData, navigateTo } = useApp();
+  const { category, learningProgress, resetLearningData, navigateTo } = useApp();
   const [showConfirmReset, setShowConfirmReset] = useState(false);
 
   const completedTopics = learningProgress.completedTopics || [];
@@ -23,12 +26,10 @@ export function JourneyPage() {
       <section className="fintech-header-banner">
         <div className="fintech-header-container">
           <h1 className="fintech-page-title">
-            Perjalanan Belajar <span className="text-lime-highlight">Finansial Anda</span>
+            Perjalanan Belajar
           </h1>
           <p className="fintech-page-subtitle">
-            Pantau pencapaian belajar mandiri Anda secara transparan. KitaInvest dirancang untuk
-            mendukung pembelajaran yang fleksibel tanpa tekanan papan peringkat (*leaderboard*) atau
-            tuntutan absen harian.
+            Lihat skor kuis, kumpulkan lencana, dan ulangi topik yang ingin kamu pahami lebih dalam.
           </p>
         </div>
       </section>
@@ -48,26 +49,20 @@ export function JourneyPage() {
               ></div>
             </div>
             <span className="journey-card-subtext">
-              {completedTopics.length} dari 5 Topik Materi Terselesaikan
+              {completedTopics.length} dari 5 materi selesai
             </span>
           </div>
 
           {/* Card 2: Tingkat Belajar */}
           <div className="fintech-card journey-highlight-card text-center">
-            <span className="journey-card-tag">Tingkat Pemahaman</span>
+            <span className="journey-card-tag">Tahap belajar</span>
             <div className="journey-level-icon-box">
-              <span className="journey-level-emoji">
-                {learningLevel === 'Seluruh Topik Selesai'
-                  ? '🌟'
-                  : learningLevel === 'Sebagian Selesai'
-                  ? '📘'
-                  : '🌱'}
-              </span>
+              <Icon name={completedTopics.length === 5 ? 'award' : 'book'} size={32} />
             </div>
             <h3 className="journey-level-title">{learningLevel}</h3>
             <p className="journey-level-desc">
               {learningLevel === 'Seluruh Topik Selesai'
-                ? 'Selamat! Anda telah menguasai seluruh konsep inti perencanaan finansial.'
+                ? 'Semua kuis selesai. Lihat pembahasan untuk meninjau kembali jawabanmu.'
                 : learningLevel === 'Sebagian Selesai'
                 ? 'Langkah bagus! Terus lanjutkan topik tersisa untuk melengkapi pemahaman Anda.'
                 : 'Baru memulai perjalanan. Pelajari topik pertama untuk meningkatkan level.'}
@@ -84,12 +79,12 @@ export function JourneyPage() {
                   badges.includes('Topik Pertama Selesai') ? 'unlocked' : 'locked'
                 }`}
               >
-                <span className="badge-item-emoji">🎖️</span>
+                <span className="badge-icon"><Icon name="medal" size={32} /></span>
                 <div className="badge-item-texts">
                   <strong>Topik Pertama Selesai</strong>
                   <small>
                     {badges.includes('Topik Pertama Selesai')
-                      ? '✓ Telah Diraih'
+                      ? <><Icon name="check" size={16} /> Telah Diraih</>
                       : 'Selesaikan 1 kuis materi'}
                   </small>
                 </div>
@@ -101,12 +96,12 @@ export function JourneyPage() {
                   badges.includes('Semua Topik Selesai') ? 'unlocked' : 'locked'
                 }`}
               >
-                <span className="badge-item-emoji">👑</span>
+                <span className="badge-icon"><Icon name="award" size={32} /></span>
                 <div className="badge-item-texts">
                   <strong>Semua Topik Selesai</strong>
                   <small>
                     {badges.includes('Semua Topik Selesai')
-                      ? '✓ Telah Diraih'
+                      ? <><Icon name="check" size={16} /> Telah Diraih</>
                       : 'Selesaikan seluruh 5 topik'}
                   </small>
                 </div>
@@ -130,11 +125,12 @@ export function JourneyPage() {
               className="btn-primary-lime"
               onClick={() => navigateTo('learning')}
             >
-              Buka Modul Belajar →
+              Buka Modul Belajar
             </button>
           </div>
 
-          <div className="table-responsive-modern">
+          <p className="mobile-table-hint">Geser tabel ke samping untuk melihat semua kolom.</p>
+                <div className="table-responsive-modern" role="region" aria-label="Riwayat materi (dapat digulir ke samping)" tabIndex={0}>
             <table className="journey-topics-table">
               <thead>
                 <tr>
@@ -146,15 +142,15 @@ export function JourneyPage() {
                 </tr>
               </thead>
               <tbody>
-                {TOPICS.map((topic) => {
+                {getSortedTopicsForCategory(category).map((topic, index) => {
                   const isDone = completedTopics.includes(topic.id);
                   const score = quizScores[topic.id];
 
                   return (
                     <tr key={topic.id} className={isDone ? 'tr-done' : ''}>
                       <td className="td-order">
-                        <span className="table-emoji">{topic.icon}</span>
-                        <strong>#{topic.id}</strong>
+                        <LessonArt id={topic.id} />
+                        <strong>{index + 1}</strong>
                       </td>
                       <td className="td-title-col">
                         <strong className="td-title-text">{topic.title}</strong>
@@ -162,7 +158,7 @@ export function JourneyPage() {
                       </td>
                       <td className="td-status-col">
                         {isDone ? (
-                          <span className="badge-status-done">✓ Selesai</span>
+                          <span className="badge-status-done"><Icon name="check" size={16} /> Selesai</span>
                         ) : (
                           <span className="badge-status-pending">Belum Selesai</span>
                         )}
@@ -178,7 +174,7 @@ export function JourneyPage() {
                         <button
                           type="button"
                           className="btn-secondary-light btn-sm"
-                          onClick={() => navigateTo('learning')}
+                          onClick={() => navigateTo('learning', topic.id)}
                         >
                           {isDone ? 'Ulas Materi' : 'Mulai Belajar'}
                         </button>
@@ -208,12 +204,12 @@ export function JourneyPage() {
                 className="btn-danger-outline"
                 onClick={() => setShowConfirmReset(true)}
               >
-                🗑️ Hapus Catatan Belajar
+                Hapus Catatan Belajar
               </button>
             ) : (
               <div className="confirm-reset-box-modern">
                 <span className="confirm-text-modern">
-                  ⚠️ Yakin ingin mereset seluruh progres dan lencana belajar?
+                  Yakin ingin mereset seluruh progres dan lencana belajar?
                 </span>
                 <div className="confirm-actions-row">
                   <button
@@ -221,7 +217,7 @@ export function JourneyPage() {
                     className="btn-danger-solid btn-sm"
                     onClick={handleResetConfirm}
                   >
-                    Ya, Hapus Semua
+                    Hapus progres
                   </button>
                   <button
                     type="button"

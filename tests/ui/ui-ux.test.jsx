@@ -1,17 +1,3 @@
-/**
- * Automated UI/UX Audit & Component Tests - KitaInvest
- * Agent 7: UI/UX Audit, Visual QA & Polish Agent
- * Domain: /tests/ui/
- *
- * Memverifikasi:
- * 1. Konsistensi tema Dark-Light Fintech pada Navbar, Footer, dan Page Header
- * 2. Integritas Hero Section Beranda (Headline, Statistik, Ilustrasi, Floating Badge)
- * 3. Halaman Onboarding (Pemilihan 3 Kategori Peran & Validasi Formulir)
- * 4. Halaman Ringkasan (Selisih Pemasukan-Pengeluaran & Tombol Ubah Data)
- * 5. Halaman Simulasi (Form Parameter, Presets, Chart, & Status Target)
- * 6. Halaman Pembelajaran & Gamifikasi (5 Topik, Kuis, Infografik, Animasi Player, & Lencana)
- */
-
 import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { renderToString } from 'react-dom/server';
@@ -60,7 +46,7 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     };
   });
 
-  it('1. Navbar: Menampilkan brand bersih tanpa ikon kotak dan menu lengkap', () => {
+  it('1. Navbar: Menampilkan logo KitaInvest, brand, dan menu lengkap', () => {
     const html = renderToString(
       <AppProvider>
         <Navbar />
@@ -70,7 +56,8 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     // Verifikasi teks brand KitaInvest
     expect(html).toContain('Kita');
     expect(html).toContain('Invest');
-    expect(html).toContain('Edukasi Finansial Mandiri');
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('/kitainvest-logo.webp');
 
     // Verifikasi ikon polyline lama sudah terhapus
     expect(html).not.toContain('brand-icon-box');
@@ -81,53 +68,83 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     expect(html).toContain('Belajar');
     expect(html).toContain('Simulasi');
     expect(html).toContain('Perjalanan Belajar');
-    expect(html).toContain('Data Profil');
-    expect(html).toContain('Coba Sekarang');
+    expect(html).toContain('Profil Saya');
+    expect(html).toContain('Navigasi utama');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-controls="kitainvest-main-navigation"');
+    expect(html).toContain('Buka menu navigasi');
+  });
+
+  it('Mobile: pemilih materi berlabel tetap mencakup kelima topik', () => {
+    const html = renderToString(<AppProvider><LearningPage /></AppProvider>);
+    expect(html).toContain('for="mobile-topic-select"');
+    expect(html).toContain('id="mobile-topic-select"');
+    const select = html.match(/<select[^>]*id="mobile-topic-select"[^>]*>(.*?)<\/select>/s)?.[1];
+    expect(select?.match(/<option /g)).toHaveLength(5);
+    for (const id of [1, 2, 3, 4, 5]) expect(select).toContain(`value="${id}"`);
+  });
+
+  it('Mobile: grafik mempunyai deskripsi dan tabel bulanan bisa diperluas', () => {
+    const html = renderToString(<AppProvider><SimulationPage /></AppProvider>);
+    expect(html).toContain('Grafik Target Pembelian Laptop: perbandingan saldo nominal');
+    expect(html).toContain('aria-controls="monthly-results-table"');
+    expect(html).toContain('aria-expanded="false"');
   });
 
   it('2. Footer: Menampilkan penafian edukasi dan hak cipta 2026', () => {
     const html = renderToString(<Footer />);
 
-    expect(html).toContain('Penafian Penting:');
-    expect(html).toContain('100% berbasis');
-    expect(html).toContain('client-side');
-    expect(html).toContain('tidak terhubung dengan pasar uang riil');
+    expect(html).toContain('hanya untuk edukasi dan simulasi');
+    expect(html).toContain('Tidak ada transaksi uang asli');
+    expect(html).toContain('selama sesi ini');
     expect(html).toContain('2026 KitaInvest');
+    expect(html).toContain('/kitainvest-logo.webp');
   });
 
-  it('3. Hero Section (Beranda): Menampilkan headline, statistik, dan ilustrasi floating', () => {
-    const html = renderToString(
-      <AppProvider>
-        <HomePage />
-      </AppProvider>
-    );
+  it('Footer menampilkan program studi dan ketiga nama sesuai urutan', () => {
+    const html = renderToString(<Footer />);
+    expect(html).toContain('Teknologi Informasi');
+    expect([...html.matchAll(/<li>(.*?)<\/li>/g)].map(match => match[1])).toEqual([
+      'Yuhen Aditya Gunawan', 'Sion Marcelyo Gunawan', 'Wikky Fawwaz Al Maki',
+    ]);
+  });
 
-    // Headline & Highlight
-    expect(html).toContain('Saatnya Finansial Kamu');
-    expect(html).toContain('Naik Kelas');
-    // Brand di headline dirender sebagai <BrandWordmark> (dua span: Kita + Invest),
-    // jadi teks "bersama KitaInvest" tidak lagi satu potongan string.
-    expect(html).toContain('bersama');
-    expect(html).toContain('brand-wordmark--dark');
-    expect(html).toContain('>Kita</span>');
-    expect(html).toContain('>Invest</span>');
+  it('Beranda menautkan kelima materi, progres aktual, dan simulasi', () => {
+    const html = renderToString(<AppProvider><HomePage /></AppProvider>);
+    for (const icon of ['wallet', 'target', 'compound', 'shield', 'basket']) {
+      expect(html).toContain(`data-icon="${icon}"`);
+    }
+    expect(html).toContain('Jago atur uang');
+    expect(html).toContain('Lanjut belajar');
+    expect(html).toContain('Coba simulasi');
+    expect(html).toContain('hero-art');
+    expect(html).toContain('Lihat progres');
+    expect(html).toContain('max="5" value="2"');
+    expect(html.match(/data-lesson="/g)).toHaveLength(5);
+    for (const id of [1, 2, 3, 4, 5]) expect(html).toContain('data-lesson="' + id + '"');
+  });
 
-    // 3 Item Statistik
-    expect(html).toContain('100%');
-    expect(html).toContain('Simulasi Bebas Risiko');
-    expect(html).toContain('30+');
-    expect(html).toContain('Modul Finansial Realistis');
-    expect(html).toContain('Semua Usia');
+  it('Beranda pengguna baru memulai dari nol', () => {
+    mockStorage = {};
+    const html = renderToString(<AppProvider><HomePage /></AppProvider>);
+    expect(html).toContain('Mulai belajar');
+    expect(html).toContain('max="5" value="0"');
+  });
 
-    // Tombol CTA
-    expect(html).toContain('Masuk ke Dasbor');
-    expect(html).toContain('Pelajari Caranya');
+  it('Dasbor memuat kemajuan berdasarkan penyimpanan lokal', () => {
+    const html = renderToString(<AppProvider><DashboardPage /></AppProvider>);
+    for (const icon of ['book', 'calculator', 'award']) {
+      expect(html).toContain(`data-icon="${icon}"`);
+    }
+    expect(html).toContain('Dasbor belajar');
+    expect(html).toContain('width:40%');
+    expect(html).toContain('Perjalanan belajar');
+  });
 
-    // Kartu Ilustrasi Kanan & Glass Badge
-    expect(html).toContain('hero-image-card');
-    expect(html).toContain('hero-illustration-img');
-    expect(html).toContain('hero-glass-badge');
-    expect(html).toContain('Solusi Cerdas Finansial');
+  it('Ringkasan memuat kategori yang dipilih dan navigasi kembali', () => {
+    const html = renderToString(<AppProvider><SummaryPage /></AppProvider>);
+    expect(html).toContain('Pelajar');
+    expect(html).toContain('Ubah Data Formulir');
   });
 
   it('4. Kategori Onboarding: Menampilkan 3 kartu peran lengkap', () => {
@@ -137,15 +154,17 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
       </AppProvider>
     );
 
-    expect(html).toContain('Pilih Kategori');
+    expect(html).toContain('Pilih profil belajar');
+    expect(html.match(/class="profile-choice"/g)).toHaveLength(3);
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
     expect(html).toContain('Pelajar');
     expect(html).toContain('Pekerja');
     expect(html).toContain('Pensiunan');
 
     // Case studies
-    expect(html).toContain('Menyiapkan dana tabungan berkala');
-    expect(html).toContain('Mengatur alokasi gaji bulanan');
-    expect(html).toContain('Mempertahankan nilai modal');
+    expect(html).toContain('menyisihkan uang saku');
+    expect(html).toContain('Membagi gaji');
+    expect(html).toContain('Menjaga daya beli');
   });
 
   it('5. Formulir Profil: Menampilkan input wajib dan suffix/prefix mata uang', () => {
@@ -159,7 +178,18 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     expect(html).toContain('Usia Pengguna (Tahun)');
     expect(html).toContain('Tahun');
     expect(html).toContain('Uang Saku / Pemasukan Bulanan');
-    expect(html).toContain('Simpan &amp; Lihat Ringkasan Data →');
+    expect(html).toContain('Simpan &amp; Lihat Ringkasan Data');
+  });
+
+  it.each([
+    ['Pelajar', ['uangSakuBulanan', 'tabungan']],
+    ['Pekerja', ['pendapatanBulanan', 'pengeluaranBulanan', 'tabungan']],
+    ['Pensiunan', ['danaDimiliki', 'pemasukanRutinBulanan', 'pengeluaranBulanan']],
+  ])('Profil %s hanya menampilkan bidang yang sesuai', (profile, fields) => {
+    mockStorage.kitainvest_user_category = profile;
+    const html = renderToString(<AppProvider><ProfileFormPage /></AppProvider>);
+    const names = Array.from(html.matchAll(/<input[^>]* name="([^"]+)"/g), match => match[1]);
+    expect(names).toEqual(['usia', ...fields]);
   });
 
   it('6. Halaman Simulasi: Menampilkan form parameter rencana dana dan template preset', () => {
@@ -169,13 +199,15 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
       </AppProvider>
     );
 
-    expect(html).toContain('Rencana &amp; Simulasi');
-    expect(html).toContain('⚙️ Parameter Rencana Dana');
-    expect(html).toContain('Pilih Template Skenario:');
+    expect(html).toContain('Simulasi tabungan');
+    expect(html).toContain('Kurang Rp21.370');
+    expect(html.replaceAll('<!-- -->', '')).toContain('Coba setoran Rp400.798 per bulan');
+    expect(html).toContain('Rencana tabungan');
+    expect(html).toContain('Coba contoh');
     expect(html).toContain('Laptop Belajar (Pelajar)');
     expect(html).toContain('Dana Darurat 6 Bulan (Pekerja)');
     expect(html).toContain('Proteksi Nilai Pensiun (Pensiunan)');
-    expect(html).toContain('Proyeksi Pertumbuhan Dana:');
+    expect(html).toContain('Perkembangan dana');
     expect(html).toContain('value="12.000.000"');
     expect(html).toContain('value="1.000.000"');
     expect(html).toContain('value="400.000"');
@@ -202,7 +234,7 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     );
 
     expect(html).toContain('Perjalanan Belajar');
-    expect(html).toContain('Tingkat Pemahaman');
+    expect(html).toContain('Tahap belajar');
     expect(html).toContain('Lencana Pencapaian');
     expect(html).toContain('Topik Pertama Selesai');
   });
@@ -220,15 +252,15 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     expect(parseAngka('')).toBe('');
   });
 
-  it('10. Smooth Scrolling & Action Buttons: Hitung Simulasi & Pelajari Caranya', () => {
+  it('10. Smooth Scrolling & Action Buttons: Lihat hasil simulasi dan pratinjau tabungan', () => {
     const simHtml = renderToString(
       <AppProvider>
         <SimulationPage />
       </AppProvider>
     );
 
-    // Verifikasi tombol Hitung Simulasi dan anchor target ID
-    expect(simHtml).toContain('Hitung Simulasi');
+    // Verifikasi tombol Lihat hasil simulasi dan anchor target ID
+    expect(simHtml).toContain('Lihat hasil simulasi');
     expect(simHtml).toContain('hasil-simulasi-section');
 
     const homeHtml = renderToString(
@@ -237,9 +269,11 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
       </AppProvider>
     );
 
-    // Verifikasi section anchor keunggulan-platform
-    expect(homeHtml).toContain('keunggulan-platform');
-    expect(homeHtml).toContain('Pelajari Caranya');
+    // Nilai awal Rp500.000 per bulan, 36 bulan, pertumbuhan tahunan 5%.
+    expect(homeHtml).toContain('Rp19.344.650');
+    expect(homeHtml).toContain('Rp18.000.000');
+    expect(homeHtml.match(/type="range"/g)).toHaveLength(2);
+    expect(homeHtml).toContain('Gunakan angka ini di simulasi');
 
     // Verifikasi hook useSmoothScrollToTop terdefinisi
     expect(typeof useSmoothScrollToTop).toBe('function');
@@ -258,14 +292,14 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     expect(learningHtml).not.toContain('context-role-switcher');
 
     // 2. Verifikasi Kotak Konteks Peran Aktif Langsung
-    expect(learningHtml).toContain('Sudut Pandang Contoh Kasus:');
+    expect(learningHtml).toContain('Contoh untuk');
     expect(learningHtml).toContain('Pelajar');
 
     // 3. Verifikasi A. Landasan Teori & Konsep Dasar
-    expect(learningHtml).toContain('Pengantar &amp; Landasan Teori Finansial');
+    expect(learningHtml).toContain('Konsep utama');
 
-    // 4. Verifikasi B. Kamus Istilah Finansial Penting (Glossary Cards)
-    expect(learningHtml).toContain('Kamus Istilah Finansial Penting');
+    // 4. Verifikasi B. Istilah penting (Glossary Cards)
+    expect(learningHtml).toContain('Istilah penting');
     expect(learningHtml).toContain('glossary-cards-grid');
 
     // 5. Verifikasi C. Simulasi Tabel / Bedah Angka Nyata
@@ -278,7 +312,8 @@ describe('Agent 7: UI/UX Audit & Visual Component Tests', () => {
     expect(learningHtml).not.toContain('autoplay=1');
 
     // 7. Verifikasi Panel Ringkasan & Transkrip Inti Video
-    expect(learningHtml).toContain('Ringkasan &amp; Transkrip Inti Video');
+    expect(learningHtml).toContain('Ringkasan materi');
+    expect(learningHtml).toContain('youtube.com/watch?v=');
     expect(learningHtml).toContain('Mode Hemat Kuota / Tanpa Suara');
 
     // 8. Verifikasi D. Intisari Pembelajaran (Key Takeaways)

@@ -116,3 +116,17 @@ describe('Financial Engine - Calculator Tests (Agent 6 QA)', () => {
     expect(validation.errors.inflasiTahunan).toBeDefined();
   });
 });
+
+describe('Persentase pada formulir simulasi', () => {
+  it.each([0.5, 1, -0.5, 5])('menghitung %s persen per tahun sesuai label input', rate => {
+    const input = {
+      namaTujuan: 'Tabungan', targetDana: 1200000, danaAwal: 1000000,
+      setoranBulanan: 0, jangkaWaktuBulan: 12, rateUnit: 'percent',
+      pertumbuhanTahunan: rate, inflasiTahunan: rate,
+    };
+    expect(validateSimulationInput(input).isValid).toBe(true);
+    const result = calculateSimulation(input);
+    expect(result.saldoNominalAkhir).toBeCloseTo(1000000 * (1 + rate / 100), 2);
+    expect(result.dayaBeliAkhir).toBeCloseTo(1000000, 2);
+  });
+});

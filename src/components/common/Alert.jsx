@@ -1,3 +1,4 @@
+import { Icon } from './Icon.jsx';
 import React from 'react';
 
 export function Alert({ type = 'warning', message, onClose }) {
@@ -6,12 +7,12 @@ export function Alert({ type = 'warning', message, onClose }) {
   return (
     <div className={`alert-box alert-${type}`} role="alert">
       <span className="alert-icon">
-        {type === 'warning' ? '⚠️' : type === 'error' ? '❌' : 'ℹ️'}
+        <Icon name={type === 'warning' || type === 'error' ? type : 'info'} />
       </span>
       <div className="alert-content">{message}</div>
       {onClose && (
         <button type="button" className="alert-close-btn" onClick={onClose} aria-label="Tutup">
-          ×
+          <Icon name="close" />
         </button>
       )}
     </div>

@@ -1,3 +1,6 @@
+import { growthRows, growthNote, inflationRows, inflationNote } from './examples.js';
+import { lessons, lessonsFor } from './catalog.js';
+
 /**
  * Data 5 Topik Pembelajaran Finansial Komprehensif - KitaInvest
  * Agent 3: Learning, Quiz & Gamification
@@ -14,19 +17,14 @@
 
 export const TOPICS = [
   {
-    id: 1,
+    ...lessons[0],
     slug: 'pengelolaan-uang',
-    title: 'Pengelolaan Uang dan Aliran Kas',
     icon: '💰',
-    duration: '6 Menit',
     summary: 'Memahami dasar arus kas masuk dan keluar, membedakan kebutuhan pokok vs keinginan, serta memahami perbedaan mendasar antara menabung dan berinvestasi tanpa formula persentase kaku.',
     perspectives: {
       pelajar: 'Sebagai pelajar/mahasiswa dengan uang saku Rp1.000.000/bulan, fokus utama adalah menyisihkan uang saku di awal bulan (misal Rp150.000) sebelum dipakai jajan, bukan menunggu sisa di akhir bulan.',
       pekerja: 'Sebagai pekerja dengan gaji bulanan Rp6.000.000/bulan, arus kas diprioritaskan untuk kebutuhan pokok dan dana darurat terlebih dahulu sebelum dialokasikan ke instrumen investasi pertumbuhan.',
       pensiunan: 'Sebagai pensiunan dengan dana simpanan, pengelolaan uang menitikberatkan pada menjaga likuiditas pengeluaran rutin bulanan agar modal pokok tidak terkuras oleh kebutuhan mendadak.',
-      Pelajar: 'Sebagai pelajar/mahasiswa dengan uang saku Rp1.000.000/bulan, fokus utama adalah menyisihkan uang saku di awal bulan (misal Rp150.000) sebelum dipakai jajan, bukan menunggu sisa di akhir bulan.',
-      Pekerja: 'Sebagai pekerja dengan gaji bulanan Rp6.000.000/bulan, arus kas diprioritaskan untuk kebutuhan pokok dan dana darurat terlebih dahulu sebelum dialokasikan ke instrumen investasi pertumbuhan.',
-      Pensiunan: 'Sebagai pensiunan dengan dana simpanan, pengelolaan uang menitikberatkan pada menjaga likuiditas pengeluaran rutin bulanan agar modal pokok tidak terkuras oleh kebutuhan mendadak.',
     },
     introduction: [
       'Pengelolaan uang adalah keterampilan bertahan hidup paling mendasar sebelum melangkah ke dunia investasi. Banyak orang beranggapan bahwa kunci kekayaan adalah memiliki penghasilan yang sangat besar. Namun kenyataannya, tanpa kesadaran mengendalikan arus kas keluar (pengeluaran), sebesar apa pun uang yang masuk akan selalu habis tanpa meninggalkan aset produktif yang bernilai.',
@@ -70,14 +68,14 @@ export const TOPICS = [
         headers: ['Aspek Evaluasi', 'Menabung di Rekening Bank', 'Berinvestasi pada Aset Bertumbuh'],
         rows: [
           ['Tujuan Finansial', 'Keamanan modal pokok & likuiditas harian', 'Menumbuhkan nilai modal & mengalahkan inflasi'],
-          ['Tingkat Risiko', 'Sangat Rendah (dijamin lembaga penjamin)', 'Bervariasi (Rendah hingga Tinggi, ada fluktuasi nilai)'],
-          ['Potensi Imbal Hasil', 'Kecil (umumnya 0% s.d. 2% per tahun)', 'Potensi lebih tinggi (misal 6% s.d. 12%+ per tahun)'],
+          ['Tingkat Risiko', 'Relatif rendah. Penjaminan simpanan memiliki syarat dan batas.', 'Bervariasi (Rendah hingga Tinggi, ada fluktuasi nilai)'],
+          ['Potensi Imbal Hasil', 'Bergantung pada bunga dan biaya rekening', 'Bisa lebih tinggi, tetapi juga bisa negatif'],
           ['Daya Tahan Inflasi', 'Rentan tergerus inflasi tahunan', 'Berpotensi mempertahankan daya beli riil modal'],
-          ['Kemudahan Pencairan', 'Seketika (ATM, QRIS, transfer 24 jam)', 'Butuh waktu pencairan (umumnya 1 s.d. 3 hari kerja bursa)'],
+          ['Kemudahan Pencairan', 'Seketika (ATM, QRIS, transfer 24 jam)', 'Bergantung pada produk dan kondisi pasar'],
           ['Waktu Penempatan Ideal', 'Jangka sangat pendek (< 1 tahun) & Dana Darurat', 'Jangka menengah hingga panjang (> 3 sampai 5+ tahun)'],
         ],
       },
-      takeaway: 'Kesimpulan Penting: Menabung dan berinvestasi bukanlah pilihan yang saling meniadakan, melainkan dua pilar yang saling melengkapi. Menabung melindungi kebutuhan jangka pendek Anda, sedangkan investasi mengamankan daya beli masa depan Anda.',
+      takeaway: 'Kesimpulan Penting: Menabung dan berinvestasi bukanlah pilihan yang saling meniadakan, melainkan dua pilar yang saling melengkapi. Menabung melindungi kebutuhan jangka pendek Anda, sedangkan investasi berpotensi menjaga daya beli, dengan risiko kerugian.',
     },
     sections: [
       {
@@ -101,14 +99,14 @@ export const TOPICS = [
     ],
     video: {
       videoId: 'q59ekdLC7u8',
-      videoTitle: '7 Cara Mengatur Uang & Mengelola Keuangan Sejak Dini',
-      duration: '12 Menit',
-      summary: 'Video edukasi ini menjelaskan langkah-langkah praktis dan aplikatif bagi pemula untuk mengendalikan arus kas harian, mengenali kebocoran keuangan kecil (latte factor), dan menabung tanpa merasa tersiksa.',
+      videoTitle: '7 cara mengatur uang saat gaji terbatas',
+      channel: 'RUANG KAYA',
+      summary: 'Materi ini membahas langkah-langkah praktis dan aplikatif bagi pemula untuk mengendalikan arus kas harian, mengenali kebocoran keuangan kecil (latte factor), dan menabung tanpa merasa tersiksa.',
       transcriptPoints: [
         'Kunci kebebasan finansial bukan seberapa besar gaji Anda hari ini, melainkan seberapa disiplin Anda menahan pengeluaran yang tidak perlu.',
         'Waspadai "latte factor"—pengeluaran kecil bernilai puluhan ribu rupiah setiap hari (kopi kekinian, biaya admin, cemilan impulsif) yang jika diakumulasi mencapai jutaan rupiah per bulan.',
         'Gunakan metode pemisahan rekening bank: rekening penerima gaji, rekening belanja operasional harian, dan rekening simpanan tabungan yang tidak dipasangi kartu debit.',
-        'Batasi gaya hidup konsumtif maksimal 20% sampai 30% dari penghasilan dan tolak tegas godaan berutang pinjol atau paylater untuk barang konsumtif.',
+        'Tentukan batas belanja sesuai kebutuhan dan kemampuan membayar, termasuk jika memakai layanan bayar nanti.',
       ],
     },
     keyTakeaways: [
@@ -145,19 +143,14 @@ export const TOPICS = [
     ],
   },
   {
-    id: 2,
+    ...lessons[1],
     slug: 'tujuan-keuangan',
-    title: 'Tujuan Keuangan dan Jangka Waktu',
     icon: '🎯',
-    duration: '6 Menit',
     summary: 'Merumuskan target dana yang jelas, menghitung kesiapan modal awal, serta merencanakan setoran rutin bulanan yang selaras dengan horizon waktu.',
     perspectives: {
       pelajar: 'Bagi pelajar/mahasiswa, contoh tujuan nyata adalah menyiapkan dana pembelian laptop kuliah seharga Rp12.000.000 dalam jangka waktu 12 sampai 24 bulan ke depan.',
       pekerja: 'Bagi pekerja muda, contoh tujuan nyata adalah mengumpulkan dana darurat 6 bulan pengeluaran (misal Rp24.000.000) atau persiapan uang muka rumah pertama.',
       pensiunan: 'Bagi pensiunan, perencanaan berfokus pada alokasi biaya kesehatan dan pemeliharaan gaya hidup tenang dalam horizon waktu jangka menengah.',
-      Pelajar: 'Bagi pelajar/mahasiswa, contoh tujuan nyata adalah menyiapkan dana pembelian laptop kuliah seharga Rp12.000.000 dalam jangka waktu 12 sampai 24 bulan ke depan.',
-      Pekerja: 'Bagi pekerja muda, contoh tujuan nyata adalah mengumpulkan dana darurat 6 bulan pengeluaran (misal Rp24.000.000) atau persiapan uang muka rumah pertama.',
-      Pensiunan: 'Bagi pensiunan, perencanaan berfokus pada alokasi biaya kesehatan dan pemeliharaan gaya hidup tenang dalam horizon waktu jangka menengah.',
     },
     introduction: [
       'Menabung atau berinvestasi tanpa sasaran target yang jelas ibarat menaiki kendaraan tanpa mengetahui kota tujuan. Tanpa target dana yang terukur, kita mudah tergoda untuk menggunakan uang yang sudah terkumpul demi memuaskan keinginan konsumtif sesaat.',
@@ -191,12 +184,12 @@ export const TOPICS = [
       title: 'Simulasi Perbandingan Target: Membeli Laptop Spesifikasi Kerja Rp12.000.000',
       subtitle: 'Analisis pengaruh durasi waktu dan setoran bulanan terhadap tercapainya target dana.',
       table: {
-        caption: 'Tabel Perbandingan Skenario Waktu untuk Target Dana Rp12.000.000 (Modal Awal Rp0)',
+        caption: 'Target Rp12.000.000 tanpa bunga. Modal awal Rp0 kecuali pada baris terakhir.',
         headers: ['Skenario Rencana', 'Jangka Waktu', 'Setoran Bulanan Diperlukan', 'Beban Finansial Bulanan', 'Keunggulan Skenario'],
         rows: [
           ['Skenario Agresif (1 Tahun)', '12 Bulan', 'Rp1.000.000 / bulan', 'Tinggi (membutuhkan komitmen ketat)', 'Laptop terbeli cepat dalam 1 tahun'],
-          ['Skenario Moderat (2 Tahun)', '24 Bulan', 'Rp500.000 / bulan', 'Sedang (sangat realistis bagi mahasiswa/pekerja)', 'Arus kas bulanan tetap longgar & aman'],
-          ['Skenario Santai (3 Tahun)', '36 Bulan', 'Rp333.333 / bulan', 'Rendah (sangat ringan disisihkan)', 'Tidak mengorbankan pos kebutuhan pokok'],
+          ['Skenario Moderat (2 Tahun)', '24 Bulan', 'Rp500.000 / bulan', 'Sedang', 'Setoran separuh dari skenario 1 tahun'],
+          ['Skenario Santai (3 Tahun)', '36 Bulan', 'Rp333.334 / bulan', 'Rendah', 'Dibulatkan ke atas agar target tercapai'],
           ['Dengan Modal Awal Rp3.000.000', '18 Bulan', 'Rp500.000 / bulan', 'Sedang (terbantu modal awal di awal)', 'Waktu pengumpulan terpangkas 6 bulan'],
         ],
       },
@@ -223,9 +216,9 @@ export const TOPICS = [
     ],
     video: {
       videoId: 'CQa_-zbJ9Sg',
-      videoTitle: 'Strategi Menyusun Target Dana & Mengumpulkan Dana Darurat Secara Bertahap',
-      duration: '10 Menit',
-      summary: 'Video ini membahas cara memetakan target keuangan berdasarkan prioritas hidup, menentukan jangka waktu yang masuk akal, dan strategi mengumpulkan modal secara konsisten.',
+      videoTitle: 'Mengumpulkan dana darurat dari gaji kecil',
+      channel: 'Pandeka Investasi ETF',
+      summary: 'Materi ini membahas cara memetakan target keuangan berdasarkan prioritas hidup, menentukan jangka waktu yang masuk akal, dan strategi mengumpulkan modal secara konsisten.',
       transcriptPoints: [
         'Jangan mengejar terlalu banyak target finansial dalam satu waktu sekaligus; pilih 1 sampai 2 sasaran prioritas tertinggi terlebih dahulu.',
         'Bagi target menjadi jangka pendek (< 1 tahun), menengah (1-5 tahun), dan panjang (> 5 tahun) untuk menentukan produk penempatan yang tepat.',
@@ -267,19 +260,14 @@ export const TOPICS = [
     ],
   },
   {
-    id: 3,
+    ...lessons[2],
     slug: 'manajemen-risiko',
-    title: 'Memahami Risiko dan Fluktuasi Nilai',
     icon: '🛡️',
-    duration: '6 Menit',
     summary: 'Menyadari bahwa nilai investasi dapat berfluktuasi naik maupun turun di bawah modal awal, serta memahami mengapa angka asumsi bukanlah jaminan keuntungan pasti.',
     perspectives: {
       pelajar: 'Sebagai pelajar, penting membentengi diri dari tawaran investasi ilegal atau skema cepat kaya di media sosial yang menjanjikan keuntungan pasti tanpa risiko.',
       pekerja: 'Sebagai pekerja, penting menyesuaikan alokasi portofolio dengan profil risiko agar tidak panik menjual rugi saat pasar modal mengalami koreksi berkala.',
       pensiunan: 'Sebagai pensiunan, perlindungan modal pokok adalah prioritas tertinggi dengan membatasi penempatan dana pada instrumen yang memiliki volatilitas tinggi.',
-      Pelajar: 'Sebagai pelajar, penting membentengi diri dari tawaran investasi ilegal atau skema cepat kaya di media sosial yang menjanjikan keuntungan pasti tanpa risiko.',
-      Pekerja: 'Sebagai pekerja, penting menyesuaikan alokasi portofolio dengan profil risiko agar tidak panik menjual rugi saat pasar modal mengalami koreksi berkala.',
-      Pensiunan: 'Sebagai pensiunan, perlindungan modal pokok adalah prioritas tertinggi dengan membatasi penempatan dana pada instrumen yang memiliki volatilitas tinggi.',
     },
     introduction: [
       'Dalam dunia finansial berlaku hukum universal yang tidak dapat dihindari: Risk and Return Go Hand in Hand (Potensi hasil berbanding lurus dengan risiko). Semakin tinggi potensi imbal hasil yang dijanjikan suatu instrumen, semakin besar pula kemungkinan terjadinya penurunan nilai atau bahkan risiko kehilangan modal.',
@@ -313,17 +301,17 @@ export const TOPICS = [
       title: 'Bedah Kasus: Fluktuasi Pasar Modal pada Modal Rp10.000.000',
       subtitle: 'Memahami bagaimana nilai investasi dapat turun sementara dan mengapa asumsi return bukan jaminan pasti.',
       table: {
-        caption: 'Tabel Perjalanan Fluktuasi Portofolio Finansial Nyata vs Asumsi Rata-rata Garis Lurus',
-        headers: ['Periode Waktu', 'Peristiwa Pasar Ekonomi', 'Nilai Portofolio Riil', 'Perubahan Nilai', 'Sikap Investor Bijak'],
+        caption: 'Ilustrasi perubahan nilai portofolio dibandingkan dengan periode sebelumnya',
+        headers: ['Periode Waktu', 'Peristiwa Pasar Ekonomi', 'Nilai Portofolio', 'Perubahan Nilai', 'Catatan'],
         rows: [
-          ['Bulan 0', 'Penyetoran Modal Awal', 'Rp10.000.000', '0% (Modal Awal)', 'Menetapkan horizon waktu minimal 3-5 tahun'],
+          ['Bulan 0', 'Penyetoran Modal Awal', 'Rp10.000.000', '0% (Modal Awal)', 'Tentukan jangka waktu sesuai tujuan'],
           ['Bulan 6', 'Pasar Normal & Menguat', 'Rp10.700.000', '+Rp700.000 (+7,0%)', 'Tetap disiplin, tidak overconfidence'],
-          ['Bulan 12', 'Koreksi Pasar Global', 'Rp8.800.000', '-Rp1.900.000 (-17,7%)', 'TETAP TENANG. Saldo di bawah modal awal adalah fluktuasi wajar yang belum terealisasi selama tidak dijual panik'],
+          ['Bulan 12', 'Koreksi Pasar Global', 'Rp8.800.000', '-Rp1.900.000 (-17,8%)', 'Nilai turun 12% dari modal awal. Tinjau risiko dan kebutuhan dana.'],
           ['Bulan 18', 'Fase Rebound / Pemulihan', 'Rp10.200.000', '+Rp1.400.000 (+15,9%)', 'Nilai portofolio kembali melampaui modal pokok'],
-          ['Bulan 24', 'Pertumbuhan Berlanjut', 'Rp11.800.000', '+Rp1.600.000 (+15,6%)', 'Rata-rata pertumbuhan mencapai ~8,6% per tahun'],
+          ['Bulan 24', 'Pertumbuhan Berlanjut', 'Rp11.800.000', '+Rp1.600.000 (+15,7%)', 'Rata-rata pertumbuhan mencapai ~8,6% per tahun'],
         ],
       },
-      takeaway: 'Pelajaran Emas: Investor yang panik di Bulan ke-12 dan menjual portofolionya akan mengunci kerugian riil sebesar Rp1.200.000. Sebaliknya, investor yang memahami horizon waktu dan risiko tetap bertahan hingga pasar pulih.',
+      takeaway: 'Jika dijual pada bulan ke-12, kerugian dari modal awal sebesar Rp1.200.000 sebelum biaya. Dalam contoh ini nilainya naik kembali, tetapi pemulihan pasar tidak terjamin.',
     },
     sections: [
       {
@@ -347,8 +335,8 @@ export const TOPICS = [
     video: {
       videoId: 'Cgib1vmWEC8',
       videoTitle: 'Manajemen Keuangan: Konsep Dasar Hasil (Return) dan Risiko Investasi',
-      duration: '9 Menit',
-      summary: 'Video ini mengupas tuntas prinsip dasar hubungan timbal balik antara imbal hasil (return) dan risiko, mengenali profil risiko pribadi, dan pentingnya berinvestasi menggunakan dana dingin.',
+      channel: 'biz hasan',
+      summary: 'Materi ini membahas prinsip dasar hubungan timbal balik antara imbal hasil (return) dan risiko, mengenali profil risiko pribadi, dan pentingnya berinvestasi menggunakan dana dingin.',
       transcriptPoints: [
         'Tidak ada instrumen investasi legal di dunia yang mampu memberikan imbal hasil tinggi tanpa membawa risiko fluktuasi modal.',
         'Waspadai tawaran investasi bodong dengan ciri-ciri: menjanjikan profit tetap bulanan yang tidak masuk akal, mengklaim bebas risiko 100%, dan mewajibkan merekrut anggota baru.',
@@ -390,19 +378,14 @@ export const TOPICS = [
     ],
   },
   {
-    id: 4,
+    ...lessons[3],
     slug: 'bunga-majemuk',
-    title: 'Setoran Berkala dan Pertumbuhan Majemuk',
     icon: '🌱',
-    duration: '7 Menit',
     summary: 'Mempelajari cara kerja bunga majemuk (compounding effect) di mana bunga bulan berjalan dihitung dari akumulasi saldo total terbaru, menciptakan efek bola salju eksponensial.',
     perspectives: {
       pelajar: 'Bagi pelajar/mahasiswa, waktu adalah keunggulan terbesar. Memulai dari Rp100.000/bulan sejak usia muda memberikan ruang puluhan tahun bagi efek majemuk untuk bekerja melipatgandakan dana.',
       pekerja: 'Bagi pekerja, menyisihkan sebagian gaji bulanan secara konsisten setiap tanggal gajian menciptakan efek bola salju modal yang mempercepat pencapaian target dana pensiun.',
       pensiunan: 'Bagi pensiunan, memahami pertumbuhan majemuk membantu menjaga daya tahan sisa dana pokok agar tidak menyusut terlalu cepat akibat penarikan rutin.',
-      Pelajar: 'Bagi pelajar/mahasiswa, waktu adalah keunggulan terbesar. Memulai dari Rp100.000/bulan sejak usia muda memberikan ruang puluhan tahun bagi efek majemuk untuk bekerja melipatgandakan dana.',
-      Pekerja: 'Bagi pekerja, menyisihkan sebagian gaji bulanan secara konsisten setiap tanggal gajian menciptakan efek bola salju modal yang mempercepat pencapaian target dana pensiun.',
-      Pensiunan: 'Bagi pensiunan, memahami pertumbuhan majemuk membantu menjaga daya tahan sisa dana pokok agar tidak menyusut terlalu cepat akibat penarikan rutin.',
     },
     introduction: [
       'Bunga majemuk (compound interest) sering disebut sebagai salah satu konsep paling kuat dalam dunia keuangan. Berbeda dengan bunga sederhana (simple interest) yang hanya menghitung imbal hasil dari modal pokok awal saja, bunga majemuk menghitung keuntungan di atas total saldo berjalan (modal pokok ditambah seluruh akumulasi imbal hasil dari periode-periode sebelumnya).',
@@ -427,35 +410,28 @@ export const TOPICS = [
         definition: 'Prinsip akuntansi di mana setoran dana masuk di hari terakhir bulan berjalan, sehingga imbal hasil setoran tersebut baru mulai dihitung pada bulan selanjutnya.',
       },
       {
-        term: 'Tingkat Bunga Bulanan (r_bulanan)',
+        term: 'Tingkat bunga bulanan',
         icon: '➗',
-        definition: 'Konversi pertumbuhan tahunan ke bulanan dengan rumus eksak: r_bulanan = (1 + r_tahunan)^(1/12) - 1.',
+        definition: 'Untuk mencari bunga efektif bulanan, ambil akar ke-12 dari satu ditambah tingkat tahunan, lalu kurangi satu. Contohnya, 12% per tahun setara dengan sekitar 0,949% per bulan.',
       },
     ],
     simulationCase: {
       title: 'Simulasi Efek Bola Salju: Modal Awal Rp1.000.000 + Setoran Rp250.000/Bulan (Return 12%/Tahun)',
-      subtitle: 'Memperlihatkan pergeseran dominasi antara uang setoran sendiri versus tambahan pertumbuhan majemuk.',
+      subtitle: 'Bandingkan jumlah setoran dengan tambahan nilai dari pertumbuhan majemuk.',
       table: {
-        caption: 'Tabel Proyeksi Saldo dari Bulan ke Bulan Mengikuti Rumus Eksak calculator.js',
+        caption: 'Proyeksi saldo dengan setoran di akhir bulan dan pertumbuhan efektif 12% per tahun',
         headers: ['Waktu Berjalan', 'Total Modal Disetor Sendiri', 'Saldo Nominal Total', 'Tambahan Keuntungan Majemuk', 'Porsi Keuntungan dari Total'],
-        rows: [
-          ['Bulan 0', 'Rp1.000.000', 'Rp1.000.000', 'Rp0', '0,0%'],
-          ['Bulan 6', 'Rp2.500.000', 'Rp2.585.420', '+Rp85.420', '3,3%'],
-          ['Bulan 12 (1 Thn)', 'Rp4.000.000', 'Rp4.301.844', '+Rp301.844', '7,0%'],
-          ['Bulan 24 (2 Thn)', 'Rp7.000.000', 'Rp8.140.232', '+Rp1.140.232', '14,0%'],
-          ['Bulan 36 (3 Thn)', 'Rp10.000.000', 'Rp12.607.411', '+Rp2.607.411', '20,7%'],
-          ['Bulan 60 (5 Thn)', 'Rp16.000.000', 'Rp24.237.112', '+Rp8.237.112', '34,0%'],
-        ],
+        rows: growthRows,
       },
-      takeaway: 'Bukti Nyata: Pada Bulan ke-60 (Tahun ke-5), lebih dari 34% total kekayaan Anda (senilai Rp8.237.112) murni lahir dari kinerja bunga majemuk, bukan dari uang yang Anda keluarkan dari dompet Anda sendiri!',
+      takeaway: growthNote,
     },
     sections: [
       {
         heading: 'Mekanisme Bunga Majemuk (Compounding Effect)',
         content: 'Bunga majemuk sering disebut sebagai keajaiban dunia finansial. Berbeda dengan bunga sederhana yang hanya menghitung imbal hasil dari modal pokok awal, bunga majemuk menghitung pertumbuhan di atas saldo terbaru (modal pokok + akumulasi imbal hasil sebelumnya).',
         keyPoints: [
-          'Saldo_t = Saldo_{t-1} × (1 + r_{bulanan}) + Setoran_Bulanan.',
-          'Semakin lama waktu berjalan, porsi pertumbuhan nilai akan melampaui total uang yang Anda setorkan sendiri.',
+          'Saldo akhir bulan = saldo bulan lalu × (1 + tingkat bunga bulanan) + setoran bulan ini.',
+          'Jika tingkat pertumbuhan positif dan stabil, porsi bunga dapat bertambah seiring waktu.',
           'Memulai lebih awal memberikan keuntungan waktu yang tidak dapat dibeli dengan uang.',
         ],
       },
@@ -470,9 +446,9 @@ export const TOPICS = [
     ],
     video: {
       videoId: 'RpF13dQurZ0',
-      videoTitle: 'Pentingnya Investasi Sejak Muda & Efek Compounding (Bunga Berbunga)',
-      duration: '11 Menit',
-      summary: 'Video edukasi ini mengilustrasikan keajaiban daya ungkit waktu dan bunga majemuk, membandingkan simulasi orang yang mulai investasi di usia 20 tahun vs usia 30 tahun.',
+      videoTitle: 'Pentingnya investasi sejak muda',
+      channel: 'Maudy Aprilia',
+      summary: 'Waktu memengaruhi hasil bunga majemuk. Bandingkan dua orang yang mulai pada usia berbeda dengan jumlah setoran bulanan yang sama.',
       transcriptPoints: [
         'Memulai investasi 10 tahun lebih cepat menghasilkan saldo akhir berkali-kali lipat lebih besar sekalipun modal yang disetor per bulan jauh lebih kecil.',
         'Bunga majemuk membutuhkan kesabaran psikologis karena kurva pertumbuhan di 2 sampai 3 tahun pertama tampak lambat dan belum terlihat spektakuler.',
@@ -514,25 +490,20 @@ export const TOPICS = [
     ],
   },
   {
-    id: 5,
+    ...lessons[4],
     slug: 'inflasi-daya-beli',
-    title: 'Inflasi dan Daya Beli Riil',
     icon: '📉',
-    duration: '6 Menit',
     summary: 'Memahami bagaimana kenaikan harga barang (inflasi) menggerus daya beli uang tunai dari tahun ke tahun dan bagaimana menghitung nilai riil aset Anda.',
     perspectives: {
       pelajar: 'Sebagai pelajar, Anda merasakan bahwa uang saku Rp10.000 beberapa tahun lalu bisa membeli makan siang kenyang, namun kini hanya cukup untuk membeli sebotol minuman.',
       pekerja: 'Sebagai pekerja, penting memastikan bahwa kenaikan penghasilan dan imbal hasil investasi mampu mengalahkan laju inflasi tahunan agar kesejahteraan keluarga tidak menurun.',
       pensiunan: 'Sebagai pensiunan, inflasi adalah ancaman terbesar bagi dana simpanan tetap, terutama untuk pos pengeluaran medis dan bahan kebutuhan pokok.',
-      Pelajar: 'Sebagai pelajar, Anda merasakan bahwa uang saku Rp10.000 beberapa tahun lalu bisa membeli makan siang kenyang, namun kini hanya cukup untuk membeli sebotol minuman.',
-      Pekerja: 'Sebagai pekerja, penting memastikan bahwa kenaikan penghasilan dan imbal hasil investasi mampu mengalahkan laju inflasi tahunan agar kesejahteraan keluarga tidak menurun.',
-      Pensiunan: 'Sebagai pensiunan, inflasi adalah ancaman terbesar bagi dana simpanan tetap, terutama untuk pos pengeluaran medis dan bahan kebutuhan pokok.',
     },
     introduction: [
       'Inflasi adalah kenaikan harga barang dan jasa secara umum yang berlangsung secara terus-menerus dalam perekonomian. Dalam istilah keuangan, inflasi sering dijuluki sebagai "Pencuri Senyap" (Silent Thief) karena ia mengikis kekayaan kita tanpa kita sadari, tanpa ada uang fisik yang hilang dari dompet kita.',
       'Sangat penting membedakan antara Nilai Nominal dan Daya Beli Riil. Nilai nominal adalah angka rupiah yang tercetak di atas lembaran uang atau saldo rekening bank Anda. Daya beli riil adalah jumlah barang atau jasa nyata yang sesungguhnya dapat Anda beli dengan uang tersebut. Jika harga barang naik dua kali lipat, maka daya beli uang Anda berkurang separuhnya.',
-      'Rumus perhitungan daya beli pada bulan t yang diimplementasikan pada KitaInvest adalah: Daya Beli = Saldo Nominal / (1 + inflasi_tahunan)^(t/12). Dengan inflasi 5% per tahun, uang tunai Rp10.000.000 yang Anda simpan di bawah kasur akan kehilangan lebih dari 21% daya belinya hanya dalam kurun waktu 5 tahun.',
-      'Menyimpan seluruh kekayaan dalam bentuk uang tunai atau tabungan berbunga 0% adalah salah satu keputusan yang membawa risiko pasti: penurunan daya beli. Oleh karena itu, berinvestasi pada instrumen yang mampu memberikan tingkat pertumbuhan di atas tingkat inflasi tahunan bukanlah opsi kemewahan, melainkan kebutuhan mutlak untuk mempertahankan kualitas hidup.',
+      'Pada inflasi tetap 5% per tahun, uang Rp10.000.000 tanpa bunga selama lima tahun akan memiliki daya beli sekitar Rp7,84 juta dalam harga hari ini.',
+      'Uang tunai tetap berguna untuk kebutuhan sehari-hari. Untuk tujuan jangka panjang, bandingkan potensi hasil setelah biaya dan pajak dengan inflasi, serta pertimbangkan risiko dan kemudahan pencairan.',
     ],
     glossary: [
       {
@@ -561,32 +532,26 @@ export const TOPICS = [
       subtitle: 'Memperlihatkan penurunan daya beli riil uang tunai seiring berjalannya waktu.',
       table: {
         caption: 'Tabel Penurunan Kemampuan Membeli Barang dari Uang Tunai Rp10.000.000 (Bunga 0%)',
-        headers: ['Waktu Disimpan', 'Saldo Nominal Rekening', 'Daya Beli Riil (Nilai Barang)', 'Penurunan Daya Beli', 'Dampak Nyata pada Kemampuan Konsumsi'],
-        rows: [
-          ['Tahun 0 (Hari Ini)', 'Rp10.000.000', 'Rp10.000.000', 'Rp0 (0%)', 'Mampu membeli 100 paket kebutuhan pokok'],
-          ['Tahun 1', 'Rp10.000.000', 'Rp9.523.810', '-Rp476.190 (-4,8%)', 'Kemampuan beli setara 95 paket'],
-          ['Tahun 3', 'Rp10.000.000', 'Rp8.638.376', '-Rp1.361.624 (-13,6%)', 'Kemampuan beli setara 86 paket'],
-          ['Tahun 5', 'Rp10.000.000', 'Rp7.835.262', '-Rp2.164.738 (-21,6%)', 'Kemampuan beli berkurang hampir seperempatnya'],
-          ['Tahun 10', 'Rp10.000.000', 'Rp6.139.133', '-Rp3.860.867 (-38,6%)', 'Daya beli berkurang hampir 40%'],
-        ],
+        headers: ['Waktu Disimpan', 'Saldo Nominal Rekening', 'Daya Beli Riil (Nilai Barang)', 'Penurunan Daya Beli', 'Paket utuh yang bisa dibeli (harga awal Rp100.000)'],
+        rows: inflationRows,
       },
-      takeaway: 'Strategi Solusi: Jika uang Rp10.000.000 tersebut diinvestasikan pada instrumen bertumbuh 10%/tahun, maka dalam 10 tahun saldonya menjadi Rp25.937.425 dengan Daya Beli Riil tetap naik menjadi Rp15.923.364 (+59,2% di atas inflasi!).',
+      takeaway: inflationNote,
     },
     sections: [
       {
         heading: 'Nominal Uang vs Daya Beli Riil',
-        content: 'Inflasi adalah kenaikan harga barang dan jasa secara umum yang berlangsung terus-menerus. Uang Rp100.000 hari ini tidak akan mampu membeli jumlah barang yang sama sepuluh tahun mendatang. Oleh karena itu, memiliki nominal saldo yang bertambah belum menjamin kita menjadi lebih kaya jika kenaikan harganya lebih cepat dari pertumbuhan dana.',
+        content: 'Inflasi adalah kenaikan harga barang dan jasa secara umum yang berlangsung terus-menerus. Jika harga terus naik, Rp100.000 akan membeli lebih sedikit barang di masa depan. Oleh karena itu, memiliki nominal saldo yang bertambah belum menjamin kita menjadi lebih kaya jika kenaikan harganya lebih cepat dari pertumbuhan dana.',
         keyPoints: [
           'Saldo Nominal adalah angka rupiah yang tertera di rekening Anda.',
           'Daya Beli (Nilai Riil) adalah kemampuan uang tersebut untuk ditukarkan dengan barang nyata setelah memperhitungkan faktor inflasi.',
-          'Rumus daya beli pada bulan t: Daya Beli = Saldo Nominal / (1 + i_{tahunan})^{t/12}.',
+          'Daya beli = saldo nominal dibagi faktor inflasi. Setelah t bulan, faktor ini adalah (1 + inflasi tahunan) pangkat (t ÷ 12). Gunakan 0,05 untuk inflasi 5%.',
         ],
       },
       {
         heading: 'Mengapa Investasi Penting Menghadapi Inflasi',
-        content: 'Menyimpan seluruh uang dalam bentuk tunai atau tabungan berbunga nol persen di bawah kasur berisiko mengalami penurunan daya beli secara pasti setiap tahunnya. Berinvestasi pada aset yang bertumbuh bertujuan melindungi dan mempertahankan daya beli modal kita.',
+        content: 'Jika harga naik lebih cepat daripada saldo, kemampuan belanja turun. Pertumbuhan dana bisa membantu mengimbanginya, tetapi hasil investasi dapat berfluktuasi.',
         keyPoints: [
-          'Jika inflasi 5% dan pertumbuhan investasi 0%, daya beli uang Anda berkurang sekitar 5% per tahun.',
+          'Dengan inflasi 5% dan pertumbuhan 0%, daya beli turun sekitar 4,8% dalam satu tahun.',
           'Target investasi yang sehat sebaiknya menghasilkan tingkat pertumbuhan di atas tingkat inflasi tahunan.',
         ],
       },
@@ -594,25 +559,25 @@ export const TOPICS = [
     video: {
       videoId: 'NmxeJmuOF1g',
       videoTitle: 'Inflasi: Mengapa Harga Barang Naik dan Daya Beli Uang Kita Turun?',
-      duration: '8 Menit',
-      summary: 'Video ini memberikan analogi sederhana tentang penyebab inflasi di Indonesia, dampaknya terhadap harga barang sehari-hari, dan cara melawannya dengan instrumen investasi.',
+      channel: 'Moduit Digital Indonesia',
+      summary: 'Materi ini membahas penyebab inflasi di Indonesia, dampaknya terhadap harga barang sehari-hari, dan cara melawannya dengan instrumen investasi.',
       transcriptPoints: [
         'Inflasi disebabkan oleh naiknya biaya produksi bahan baku (cost-push) dan tingginya permintaan masyarakat yang melebihi ketersediaan barang (demand-pull).',
-        'Uang tunai adalah aset yang dijamin mengalami depresiasi daya beli secara pasti setiap tahunnya jika hanya didiamkan.',
-        'Suku bunga tabungan biasa (0-1%) setelah dipotong biaya administrasi bulanan dan pajak bunga bank justru menghasilkan return negatif.',
-        'Melawan inflasi dilakukan dengan menempatkan sebagian dana pada instrumen yang memiliki riwayat return di atas tingkat inflasi nasional (seperti SBN, reksa dana, atau saham).',
+        'Saat harga secara umum naik, uang tunai dengan nominal yang sama membeli lebih sedikit barang dan jasa.',
+        'Biaya administrasi dan pajak dapat mengurangi bunga bersih tabungan.',
+        'Imbal hasil di masa lalu tidak menjamin bahwa pertumbuhan dana ke depan akan melampaui inflasi.',
       ],
     },
     keyTakeaways: [
       'Saldo nominal yang bertambah belum tentu meningkatkan kekayaan jika laju inflasi lebih tinggi.',
       'Daya beli riil mengukur kemampuan belanja nyata setelah disesuaikan dengan kenaikan harga barang.',
-      'Menyimpan uang tunai jangka panjang tanpa bunga menjamin erosi nilai riil secara pasti.',
-      'Investasi adalah instrumen perlindungan diri agar daya beli modal tidak tergerus oleh kenaikan harga di masa depan.',
+      'Jika inflasi positif berlanjut, uang tanpa bunga kehilangan daya beli.',
+      'Bandingkan hasil bersih setelah biaya dan pajak dengan tingkat inflasi.',
     ],
     quiz: [
       {
         id: 'q5-1',
-        question: 'Jika seseorang memiliki saldo Rp10.000.000 hari ini dan inflasi tahunan 5%, apa arti nilai daya beli uang tersebut 5 tahun lagi?',
+        question: 'Jika saldo tetap Rp10.000.000 tanpa bunga dan inflasi 5% per tahun, bagaimana daya belinya setelah lima tahun?',
         options: [
           'Daya beli uang tersebut tetap sama persis karena nilai nominalnya masih Rp10.000.000.',
           'Daya beli uang tersebut menurun, artinya dengan Rp10.000.000 ia akan memperoleh lebih sedikit barang dibandingkan hari ini.',
@@ -624,7 +589,7 @@ export const TOPICS = [
       },
       {
         id: 'q5-2',
-        question: 'Bagaimana grafik KitaInvest menampilkan perbedaan antara Saldo Nominal dan Daya Beli Riil?',
+        question: 'Jika inflasi positif dan saldo di atas nol, bagaimana grafik KitaInvest menampilkan saldo nominal dan daya beli riil setelah bulan pertama?',
         options: [
           'Garis Saldo Nominal selalu berada di bawah garis Daya Beli.',
           'Garis Daya Beli memperhitungkan faktor inflasi kumulatif, sehingga seiring berjalannya waktu nilainya berada di bawah garis Saldo Nominal.',
@@ -648,20 +613,5 @@ export function getTopicBySlug(slug) {
 }
 
 export function getSortedTopicsForCategory(category) {
-  const c = String(category || 'pelajar').toLowerCase();
-  const topicsCopy = [...TOPICS];
-  if (c === 'pelajar') {
-    // Pelajar: Mulai dari Pengelolaan Uang, Tujuan Keuangan, Bunga Majemuk, Risiko, Inflasi
-    const order = [1, 2, 4, 3, 5];
-    return order.map((id) => topicsCopy.find((t) => t.id === id));
-  } else if (c === 'pekerja') {
-    // Pekerja: Pengelolaan Uang, Risiko, Inflasi, Tujuan Keuangan, Bunga Majemuk
-    const order = [1, 3, 5, 2, 4];
-    return order.map((id) => topicsCopy.find((t) => t.id === id));
-  } else if (c === 'pensiunan') {
-    // Pensiunan: Inflasi & Daya Beli, Risiko, Pengelolaan Uang, Tujuan Keuangan, Bunga Majemuk
-    const order = [5, 3, 1, 2, 4];
-    return order.map((id) => topicsCopy.find((t) => t.id === id));
-  }
-  return topicsCopy;
+  return lessonsFor(category, TOPICS);
 }
