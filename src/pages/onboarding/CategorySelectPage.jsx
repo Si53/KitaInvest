@@ -5,9 +5,9 @@ import { Icon } from '../../components/common/Icon.jsx';
 import portraits from '../../assets/media/kelas.webp';
 
 const profiles = [
-  ['Pelajar', 'Belajar menyisihkan uang saku untuk membeli laptop.', '22% 35%'],
-  ['Pekerja', 'Membagi gaji untuk kebutuhan rutin dan dana darurat.', '49% 24%'],
-  ['Pensiunan', 'Menjaga daya beli tabungan saat biaya hidup naik.', '91% 24%'],
+  ['Pelajar', 'Belajar menyisihkan uang saku untuk membeli laptop.', '19% 27%'],
+  ['Pekerja', 'Membagi gaji untuk kebutuhan rutin dan dana darurat.', '49% 15%'],
+  ['Pensiunan', 'Menjaga daya beli tabungan saat biaya hidup naik.', '92% 15%'],
 ];
 
 export function CategorySelectPage() {

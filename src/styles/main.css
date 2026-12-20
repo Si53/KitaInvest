@@ -103,38 +103,17 @@ svg[data-icon] { flex-shrink: 0; vertical-align: middle; }
 }
 @media (min-width: 951px) {
   .header-row, .app-main-home .wrap, .site-footer .wrap { width: var(--front-width); }
+  /* Cap the height on portrait screens so the photo never needs a stretched backdrop. */
   .hero {
-    --stage: calc(100dvh - var(--header-height));
-    --photo-width: min(59%, calc(50% + 12rem));
-    --extra: max(0px, var(--stage) - 46vw);
-    --fade: min(var(--extra) * 2, 4vw);
-    --blend: linear-gradient(to right, transparent, #0002 5%, black 25%);
     display: grid;
     align-items: center;
-    min-height: calc(100vh - var(--header-height));
-    min-height: var(--stage);
+    min-height: min(52vw, 100vh - var(--header-height));
+    min-height: min(52vw, 100dvh - var(--header-height));
   }
-  /* Keep all three faces in frame. Only extend the defocused area
-     above their heads on tall screens, leaving the foreground intact. */
   .hero-art {
-    top: auto;
-    width: var(--photo-width);
-    max-height: 46vw;
-    object-position: 61% 24%;
-    mask-image: var(--blend), linear-gradient(transparent, black var(--fade));
-    mask-composite: intersect;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    z-index: -2;
-    inset: 0 0 auto auto;
-    width: var(--photo-width);
-    height: calc(var(--extra) + var(--fade));
-    background: url('../assets/media/kelas.webp') 61% 0 / 69vw 3000% no-repeat;
-    mask-image: var(--blend), linear-gradient(#0008, black var(--extra), transparent);
-    mask-composite: intersect;
-    filter: blur(2px);
+    width: min(59%, calc(50% + 12rem));
+    object-position: 60% 24%;
+    mask-image: linear-gradient(to right, transparent, #0002 5%, black 21%);
   }
   .library { padding-block: clamp(4.5rem, 6.5vw, 8rem) clamp(3.5rem, 5vw, 6rem); }
   .library-head { margin-bottom: clamp(2rem, 2.6vw, 3rem); }
@@ -213,10 +192,23 @@ svg[data-icon] { flex-shrink: 0; vertical-align: middle; }
   .hero h1 { font-size: 5.5vw; }
   .hero-actions { gap: .6rem; }
   .action { gap: .45rem; }
-  .hero-art { width: 56%; object-position: 49% center; }
+  .hero-art { width: 56%; object-position: 58% 27%; mask-image: linear-gradient(to right, transparent, black 21%); }
   .hero-copy { padding-block: 3rem; }
   .hero-actions .action { padding-inline: .85rem; font-size: .875rem; }
   .site-footer .wrap { gap: 1.5rem; }
+}
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .hero { display: block; min-height: auto; text-align: center; }
+  .hero-copy { padding: clamp(2rem, 6svh, 4.25rem) 0 1.25rem; }
+  .hero h1 { font-size: clamp(2.35rem,10.7vw,3.75rem); line-height: 1.12; }
+  .hero-copy p { max-width: 26rem; font-size: clamp(1rem, 2.1vw, 1.25rem); text-wrap: balance; margin: 1.1rem auto 1.5rem; }
+  .hero-actions { justify-content: center; }
+  .hero-actions .action { min-height: 48px; padding: .85rem 1.1rem; }
+  .hero-art {
+    position: relative; display: block; width: 100%; height: auto;
+    max-height: max(350px, 51vw); object-position: 50% 20%;
+    mask-image: linear-gradient(transparent, black 15%);
+  }
 }
 @media (max-width: 760px) {
   :root { --wrap: calc(100% - 40px); }
@@ -225,13 +217,6 @@ svg[data-icon] { flex-shrink: 0; vertical-align: middle; }
   .brand-logo { width: 36px; height: 36px; }
   .profile-link { min-height: 44px; font-size: .875rem; padding: .5rem .95rem; gap: .35rem; }
   .savings { grid-template-columns: minmax(0,1fr); }
-  .hero { text-align: center; }
-  .hero-copy { padding: 2.6rem 0 .85rem; }
-  .hero h1 { font-size: clamp(2.35rem,10.7vw,3.75rem); line-height: 1.12; }
-  .hero-copy p { max-width: 26rem; font-size: .98rem; margin: 1.1rem auto 1.4rem; }
-  .hero-actions { justify-content: center; }
-  .hero-actions .action { padding: .85rem .95rem; }
-  .hero-art { position: relative; display: block; width: 100%; height: auto; max-height: 350px; mask-image: linear-gradient(transparent,black 23%); }
   .library { padding-block: 1.8rem; }
   .library-head { flex-wrap: wrap; margin-bottom: .65rem; gap: .5rem; }
   .library-head button { font-size: .875rem; }
